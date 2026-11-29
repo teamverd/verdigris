@@ -2,7 +2,7 @@
 name = "verd"
 version = "1.8.3"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.91"
 license = "MIT OR Apache-2.0"
 description = "A simple, fast web server and reverse proxy: static files, TLS/ACME, caching, and load balancing in one static binary."
 repository = "https://github.com/teamverd/verdigris"

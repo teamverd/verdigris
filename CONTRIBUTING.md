@@ -41,7 +41,7 @@ the same commit.
 
 1. Open an issue first for anything beyond a small fix.
 2. Fork, branch from `main`, open a PR against `main`.
-3. CI must be green (rustfmt, clippy on stable + MSRV 1.88, tests, audit,
+3. CI must be green (rustfmt, clippy on stable + MSRV 1.91, tests, audit,
    deny, coverage, zizmor, docs).
 
 ## License
