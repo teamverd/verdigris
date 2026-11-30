@@ -37,11 +37,11 @@ jobs:
     permissions: {contents: read} # checkout
     env:
       # rust-toolchain.toml pins "stable"; env var takes precedence so
-      # the 1.88 leg actually runs 1.88
+      # the 1.91 leg actually runs 1.91
       RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
     strategy:
       matrix:
-        toolchain: [stable, "1.88"]
+        toolchain: [stable, "1.91"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,7 +62,7 @@ jobs:
       RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
     strategy:
       matrix:
-        toolchain: [stable, "1.88"]
+        toolchain: [stable, "1.91"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

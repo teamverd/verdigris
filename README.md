@@ -60,7 +60,7 @@ below — [CI.md](CI.md) has the full job-by-job matrix.
 - **Real-stack integration tests** — end-to-end, reload, observability,
   HTTP/3, fault injection, and live ACME issuance against Pebble.
 - **Gated CI floor** — fmt, clippy, nextest, and rustdoc on stable
-  *and* MSRV 1.88; `cargo deny` (advisories/licenses), `cargo machete`,
+  *and* MSRV 1.91; `cargo deny` (advisories/licenses), `cargo machete`,
   a 55% coverage floor, CodeQL, workflow linting (zizmor/actionlint/
   shellcheck), secret scanning, and a changelog gate that fails `src/`
   changes without a `CHANGELOG.md` entry.
@@ -105,7 +105,7 @@ docker run --read-only \
 
 ## Build from source
 
-Rust 1.88 or newer:
+Rust 1.91 or newer:
 
 ```sh
 cargo build --release --locked

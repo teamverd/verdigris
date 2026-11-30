@@ -65,7 +65,7 @@ See [Docker & deployment](./docker.md).
 
 ## From source
 
-Rust 1.88 or newer:
+Rust 1.91 or newer:
 
 ```sh
 cargo install --path .
