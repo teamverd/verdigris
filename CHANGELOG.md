@@ -11,6 +11,8 @@ workflow publishes the matching section as the GitHub release notes.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-11-30
+
 ### Changed
 
 - **MSRV raised to Rust 1.91** (from 1.88) — `notify` 9 requires it;
@@ -1222,7 +1224,8 @@ reverse proxy with load balancing and retries, response caching
 (RAM/disk/hybrid), compression, rate limiting, CORS, security headers,
 admin API with atomic reloads, Prometheus metrics.
 
-[Unreleased]: https://github.com/teamverd/verdigris/compare/v1.8.3...HEAD
+[Unreleased]: https://github.com/teamverd/verdigris/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/teamverd/verdigris/compare/v1.8.3...v1.9.0
 [1.8.3]: https://github.com/teamverd/verdigris/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/teamverd/verdigris/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/teamverd/verdigris/compare/v1.8.0...v1.8.1
