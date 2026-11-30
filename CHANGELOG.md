@@ -11,6 +11,11 @@ workflow publishes the matching section as the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- **MSRV raised to Rust 1.91** (from 1.88) — `notify` 9 requires it;
+  building from source now needs rustc 1.91 or newer
+
 ## [1.8.3] - 2026-11-25
 
 ### Security
