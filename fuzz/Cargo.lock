@@ -1615,6 +1615,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "metrics"
+version = "0.25.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ddbb68b0f5966fd46a635378ab73f7b65b2023f4e8b2d9cb85bc4c2cc186b395"
+dependencies = [
+ "portable-atomic",
+ "rapidhash",
+]
+
+[[package]]
 name = "metrics-exporter-prometheus"
 version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1628,7 +1638,7 @@ dependencies = [
  "hyper-util",
  "indexmap",
  "ipnet",
- "metrics",
+ "metrics 0.24.6",
  "metrics-util",
  "quanta",
  "rustls",
@@ -1646,7 +1656,7 @@ dependencies = [
  "crossbeam-epoch",
  "crossbeam-utils",
  "hashbrown 0.16.1",
- "metrics",
+ "metrics 0.24.6",
  "quanta",
  "rand 0.9.5",
  "rand_xoshiro",
@@ -3070,7 +3080,7 @@ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
 name = "verd"
-version = "1.8.3"
+version = "1.9.0"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -3099,7 +3109,7 @@ dependencies = [
  "ipnet",
  "matchit 0.9.2",
  "memmap2",
- "metrics",
+ "metrics 0.25.0",
  "metrics-exporter-prometheus",
  "mime_guess",
  "notify",
