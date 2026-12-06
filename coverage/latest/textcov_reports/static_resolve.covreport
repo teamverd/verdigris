@@ -6,50 +6,50 @@ LLVMFuzzerInitialize:
   256|       |                $init;
   257|      2|                0
   258|      2|            }
-_RNvNvCs6ROzlQLlJpw_14static_resolve1__19___libfuzzer_sys_run:
-  293|    284|            fn __libfuzzer_sys_run($bytes: &[u8]) -> $rty {
+_RNvNvCseUGLbYRTF6g_14static_resolve1__19___libfuzzer_sys_run:
+  293|    312|            fn __libfuzzer_sys_run($bytes: &[u8]) -> $rty {
   294|       |                $body
-  295|    284|            }
+  295|    312|            }
 rust_fuzzer_test_input:
-  261|    284|            pub extern "C" fn rust_fuzzer_test_input(bytes: &[u8]) -> i32 {
+  261|    312|            pub extern "C" fn rust_fuzzer_test_input(bytes: &[u8]) -> i32 {
   262|       |                // When `RUST_LIBFUZZER_DEBUG_PATH` is set, write the debug
   263|       |                // formatting of the input to that file. This is only intended for
   264|       |                // `cargo fuzz`'s use!
   265|       |
   266|       |                // `RUST_LIBFUZZER_DEBUG_PATH` is set in initialization.
-  267|    284|                if let Some(path) = $crate::rust_libfuzzer_debug_path() {
+  267|    312|                if let Some(path) = $crate::rust_libfuzzer_debug_path() {
   268|       |                    use std::io::Write;
   269|      0|                    let mut file = std::fs::File::create(path)
   270|      0|                        .expect("failed to create `RUST_LIBFUZZER_DEBUG_PATH` file");
   271|      0|                    writeln!(&mut file, "{:?}", bytes)
   272|      0|                        .expect("failed to write to `RUST_LIBFUZZER_DEBUG_PATH` file");
   273|      0|                    return 0;
-  274|    284|                }
+  274|    312|                }
   275|       |
-  276|    284|                let result = ::libfuzzer_sys::Corpus::from(__libfuzzer_sys_run(bytes));
-  277|    284|                result.to_libfuzzer_code()
-  278|    284|            }
+  276|    312|                let result = ::libfuzzer_sys::Corpus::from(__libfuzzer_sys_run(bytes));
+  277|    312|                result.to_libfuzzer_code()
+  278|    312|            }
 LLVMFuzzerTestOneInput:
-   59|    284|pub unsafe fn test_input_wrap(data: *const u8, size: usize) -> i32 {
-   60|    284|    let test_input = ::std::panic::catch_unwind(|| {
+   59|    312|pub unsafe fn test_input_wrap(data: *const u8, size: usize) -> i32 {
+   60|    312|    let test_input = ::std::panic::catch_unwind(|| {
    61|       |        let data_slice = ::std::slice::from_raw_parts(data, size);
    62|       |        rust_fuzzer_test_input(data_slice)
    63|       |    });
    64|       |
-   65|    284|    match test_input {
-   66|    284|        Ok(i) => i,
+   65|    312|    match test_input {
+   66|    312|        Ok(i) => i,
    67|       |        Err(_) => {
    68|       |            // hopefully the custom panic hook will be called before and abort the
    69|       |            // process before the stack frames are unwinded.
    70|      0|            ::std::process::abort();
    71|       |        }
    72|       |    }
-   73|    284|}
+   73|    312|}
 _RNCNvCsg9b96z6GT7D_13libfuzzer_sys15test_input_wrap0B3_:
-   60|    284|    let test_input = ::std::panic::catch_unwind(|| {
-   61|    284|        let data_slice = ::std::slice::from_raw_parts(data, size);
-   62|    284|        rust_fuzzer_test_input(data_slice)
-   63|    284|    });
+   60|    312|    let test_input = ::std::panic::catch_unwind(|| {
+   61|    312|        let data_slice = ::std::slice::from_raw_parts(data, size);
+   62|    312|        rust_fuzzer_test_input(data_slice)
+   63|    312|    });
 _RNCNvCsg9b96z6GT7D_13libfuzzer_sys25rust_libfuzzer_debug_path0B3_:
    78|      1|    RUST_LIBFUZZER_DEBUG_PATH.get_or_init(|| std::env::var("RUST_LIBFUZZER_DEBUG_PATH").ok())
 _RNvCsg9b96z6GT7D_13libfuzzer_sys10initialize:
@@ -70,34 +70,34 @@ _RNvCsg9b96z6GT7D_13libfuzzer_sys10initialize:
    96|      2|    0
    97|      2|}
 _RNvCsg9b96z6GT7D_13libfuzzer_sys25rust_libfuzzer_debug_path:
-   76|    284|pub fn rust_libfuzzer_debug_path() -> &'static Option<String> {
+   76|    312|pub fn rust_libfuzzer_debug_path() -> &'static Option<String> {
    77|       |    static RUST_LIBFUZZER_DEBUG_PATH: OnceLock<Option<String>> = OnceLock::new();
-   78|    284|    RUST_LIBFUZZER_DEBUG_PATH.get_or_init(|| std::env::var("RUST_LIBFUZZER_DEBUG_PATH").ok())
-   79|    284|}
+   78|    312|    RUST_LIBFUZZER_DEBUG_PATH.get_or_init(|| std::env::var("RUST_LIBFUZZER_DEBUG_PATH").ok())
+   79|    312|}
 _RNvMs_Csg9b96z6GT7D_13libfuzzer_sysNtB4_6Corpus17to_libfuzzer_code:
-   40|    284|    pub fn to_libfuzzer_code(self) -> i32 {
-   41|    284|        match self {
-   42|    284|            Corpus::Keep => 0,
+   40|    312|    pub fn to_libfuzzer_code(self) -> i32 {
+   41|    312|        match self {
+   42|    312|            Corpus::Keep => 0,
    43|      0|            Corpus::Reject => -1,
    44|       |        }
-   45|    284|    }
+   45|    312|    }
 _RNvXCsg9b96z6GT7D_13libfuzzer_sysNtB2_6CorpusINtNtCs6SNw0SRvItZ_4core7convert4FromuE4from:
-   30|    284|    fn from(_: ()) -> Self {
-   31|    284|        Self::Keep
-   32|    284|    }
+   30|    312|    fn from(_: ()) -> Self {
+   31|    312|        Self::Keep
+   32|    312|    }
 
-_RNvCsaQ98foBM0gP_16percent_encoding14percent_decodeCsj2p670ojokb_4verd:
-  240|    284|pub fn percent_decode(input: &[u8]) -> PercentDecode<'_> {
-  241|    284|    PercentDecode {
-  242|    284|        bytes: input.iter(),
-  243|    284|    }
-  244|    284|}
-_RNvCsaQ98foBM0gP_16percent_encoding18percent_decode_strCsj2p670ojokb_4verd:
-  217|    284|pub fn percent_decode_str(input: &str) -> PercentDecode<'_> {
-  218|    284|    percent_decode(input.as_bytes())
-  219|    284|}
+_RNvCsaQ98foBM0gP_16percent_encoding14percent_decodeCsgqz0xos9Iu7_4verd:
+  240|    312|pub fn percent_decode(input: &[u8]) -> PercentDecode<'_> {
+  241|    312|    PercentDecode {
+  242|    312|        bytes: input.iter(),
+  243|    312|    }
+  244|    312|}
+_RNvCsaQ98foBM0gP_16percent_encoding18percent_decode_strCsgqz0xos9Iu7_4verd:
+  217|    312|pub fn percent_decode_str(input: &str) -> PercentDecode<'_> {
+  218|    312|    percent_decode(input.as_bytes())
+  219|    312|}
 _RNCNvMs3_CsaQ98foBM0gP_16percent_encodingNtB7_13PercentDecode6if_any0B7_:
-  294|  22.2k|        while bytes_iter.any(|&b| b == b'%') {
+  294|  46.8k|        while bytes_iter.any(|&b| b == b'%') {
 _RNCNvXs1_CsaQ98foBM0gP_16percent_encodingNtB7_13PercentDecodeNtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4next0B7_:
   264|  1.43k|        self.bytes.next().map(|&byte| {
   265|  1.43k|            if byte == b'%' {
@@ -115,10 +115,10 @@ _RNvCsaQ98foBM0gP_16percent_encoding18after_percent_sign:
   257|    259|    Some(h as u8 * 0x10 + l as u8)
   258|  1.09k|}
 _RNvMs3_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecode11decode_utf8:
-  312|    284|    pub fn decode_utf8(self) -> Result<Cow<'a, str>, str::Utf8Error> {
-  313|    284|        match self.clone().into() {
-  314|    220|            Cow::Borrowed(bytes) => match str::from_utf8(bytes) {
-  315|    220|                Ok(s) => Ok(s.into()),
+  312|    312|    pub fn decode_utf8(self) -> Result<Cow<'a, str>, str::Utf8Error> {
+  313|    312|        match self.clone().into() {
+  314|    248|            Cow::Borrowed(bytes) => match str::from_utf8(bytes) {
+  315|    248|                Ok(s) => Ok(s.into()),
   316|      0|                Err(e) => Err(e),
   317|       |            },
   318|     64|            Cow::Owned(bytes) => match String::from_utf8(bytes) {
@@ -126,11 +126,11 @@ _RNvMs3_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecode11decode_utf8:
   320|     26|                Err(e) => Err(e.utf8_error()),
   321|       |            },
   322|       |        }
-  323|    284|    }
+  323|    312|    }
 _RNvMs3_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecode6if_any:
-  292|    284|    fn if_any(&self) -> Option<Vec<u8>> {
-  293|    284|        let mut bytes_iter = self.bytes.clone();
-  294|    703|        while bytes_iter.any(|&b| b == b'%') {
+  292|    312|    fn if_any(&self) -> Option<Vec<u8>> {
+  293|    312|        let mut bytes_iter = self.bytes.clone();
+  294|    731|        while bytes_iter.any(|&b| b == b'%') {
   295|    483|            if let Some(decoded_byte) = after_percent_sign(&mut bytes_iter) {
   296|     64|                let initial_bytes = self.bytes.as_slice();
   297|     64|                let unchanged_bytes_len = initial_bytes.len() - bytes_iter.len() - 3;
@@ -141,8 +141,8 @@ _RNvMs3_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecode6if_any:
   302|    419|            }
   303|       |        }
   304|       |        // Nothing to decode
-  305|    220|        None
-  306|    284|    }
+  305|    248|        None
+  306|    312|    }
 _RNvXs1_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecodeNtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4next:
   263|  1.49k|    fn next(&mut self) -> Option<u8> {
   264|  1.49k|        self.bytes.next().map(|&byte| {
@@ -159,48 +159,48 @@ _RNvXs1_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecodeNtNtNtNtCs6SNw0SRvIt
   275|     53|        ((bytes + 2) / 3, Some(bytes))
   276|     53|    }
 _RNvXs2_CsaQ98foBM0gP_16percent_encodingINtNtCshDtJu3Ru83O_5alloc6borrow3CowShEINtNtCs6SNw0SRvItZ_4core7convert4FromNtB5_13PercentDecodeE4from:
-  281|    284|    fn from(iter: PercentDecode<'a>) -> Self {
-  282|    284|        match iter.if_any() {
+  281|    312|    fn from(iter: PercentDecode<'a>) -> Self {
+  282|    312|        match iter.if_any() {
   283|     64|            Some(vec) => Cow::Owned(vec),
-  284|    220|            None => Cow::Borrowed(iter.bytes.as_slice()),
+  284|    248|            None => Cow::Borrowed(iter.bytes.as_slice()),
   285|       |        }
-  286|    284|    }
+  286|    312|    }
 
-_RNCNvNvCs6ROzlQLlJpw_14static_resolve1__19___libfuzzer_sys_run0B5_:
-   29|  7.59k|            !seg.chars().any(|c| c.is_control()),
-_RNCNvNvCs6ROzlQLlJpw_14static_resolve1__19___libfuzzer_sys_runs_0B5_:
-   39|  4.43k|            .any(|c| matches!(c, std::path::Component::ParentDir)),
+_RNCNvNvCseUGLbYRTF6g_14static_resolve1__19___libfuzzer_sys_run0B5_:
+   29|  11.4k|            !seg.chars().any(|c| c.is_control()),
+_RNCNvNvCseUGLbYRTF6g_14static_resolve1__19___libfuzzer_sys_runs_0B5_:
+   39|  5.83k|            .any(|c| matches!(c, std::path::Component::ParentDir)),
 
-_RNvNtNtCsj2p670ojokb_4verd6router9normalize14normalize_path:
-   37|    284|pub fn normalize_path(raw: &str) -> Result<String, NormalizeError> {
-   38|    284|    let decoded = percent_encoding::percent_decode_str(raw)
-   39|    284|        .decode_utf8()
-   40|    284|        .map_err(|_| NormalizeError::Utf8)?;
-   41|    258|    if decoded.contains('\0') {
+_RNvNtNtCsgqz0xos9Iu7_4verd6router9normalize14normalize_path:
+   37|    312|pub fn normalize_path(raw: &str) -> Result<String, NormalizeError> {
+   38|    312|    let decoded = percent_encoding::percent_decode_str(raw)
+   39|    312|        .decode_utf8()
+   40|    312|        .map_err(|_| NormalizeError::Utf8)?;
+   41|    286|    if decoded.contains('\0') {
    42|     19|        return Err(NormalizeError::Nul);
-   43|    239|    }
-   44|    239|    if decoded.chars().any(|c| c.is_control()) {
+   43|    267|    }
+   44|    267|    if decoded.chars().any(|c| c.is_control()) {
    45|      9|        return Err(NormalizeError::Control);
-   46|    230|    }
-   47|    230|    let had_trailing_slash = decoded.ends_with('/') && decoded.len() > 1;
-   48|    230|    let mut out: Vec<&str> = Vec::new();
-   49|  5.45k|    for segment in decoded.split('/') {
-   50|  5.45k|        match segment {
-   51|  5.45k|            "" | "." => {}
-   52|  4.09k|            ".." => {
-   53|    389|                out.pop();
-   54|    389|            }
-   55|  3.71k|            seg => out.push(seg),
+   46|    258|    }
+   47|    258|    let had_trailing_slash = decoded.ends_with('/') && decoded.len() > 1;
+   48|    258|    let mut out: Vec<&str> = Vec::new();
+   49|  11.4k|    for segment in decoded.split('/') {
+   50|  11.4k|        match segment {
+   51|  11.4k|            "" | "." => {}
+   52|  9.99k|            ".." => {
+   53|  3.07k|                out.pop();
+   54|  3.07k|            }
+   55|  6.91k|            seg => out.push(seg),
    56|       |        }
    57|       |    }
-   58|    230|    let mut path = String::with_capacity(decoded.len());
-   59|    230|    path.push('/');
-   60|    230|    path.push_str(&out.join("/"));
-   61|    230|    if had_trailing_slash && !path.ends_with('/') {
-   62|     12|        path.push('/');
-   63|    218|    }
-   64|    230|    Ok(path)
-   65|    284|}
-_RNCNvNtNtCsj2p670ojokb_4verd6router9normalize14normalize_paths_0B7_:
-   44|  14.1k|    if decoded.chars().any(|c| c.is_control()) {
+   58|    258|    let mut path = String::with_capacity(decoded.len());
+   59|    258|    path.push('/');
+   60|    258|    path.push_str(&out.join("/"));
+   61|    258|    if had_trailing_slash && !path.ends_with('/') {
+   62|     13|        path.push('/');
+   63|    245|    }
+   64|    258|    Ok(path)
+   65|    312|}
+_RNCNvNtNtCsgqz0xos9Iu7_4verd6router9normalize14normalize_paths_0B7_:
+   44|  31.6k|    if decoded.chars().any(|c| c.is_control()) {
 
