@@ -127,8 +127,8 @@ async-compression = { version = "0.4", features = [
 # Observability
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
-metrics = "0.24"
-metrics-exporter-prometheus = "0.18"
+metrics = "0.25"
+metrics-exporter-prometheus = "0.19"
 uuid = { version = "1", features = ["v4"] }
 
 # DNS re-resolution for upstreams
