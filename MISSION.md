@@ -27,7 +27,7 @@ It targets developers and operators who self-host services, typically in Docker:
 - Not a WAF: no request-body inspection or managed rulesets
 - Not a Kubernetes ingress controller
 - No server-side templating (SSI, template rendering)
-- No Windows support in V1
+- Windows support is outside the core feature set
 - No custom configuration language
 
 ## Architecture Principles
@@ -112,7 +112,9 @@ proxy = ["http://10.0.0.2:8080", "http://10.0.0.3:8080"]
 
 ## Features
 
-### V1
+The groups below describe product scope, not semantic-version numbers or release commitments. `CHANGELOG.md` records what shipped in each release.
+
+### Core feature set
 
 #### TLS and certificates
 
@@ -233,10 +235,10 @@ proxy = ["http://10.0.0.2:8080", "http://10.0.0.3:8080"]
 - Doc examples run as tests (`cargo test --doc`); broken intra-doc links are build errors
 - Guides: static site, reverse proxy with TLS, Docker Compose, performance tuning, migrating from nginx and caddy, migration between major versions
 
-### V2
+### Extended feature set
 
-- HTTP/3 (QUIC) — **shipped**: `server.http3`/per-listener QUIC
-  listeners, `h3://` upstreams, RFC 9220 WebSocket tunnels
+- HTTP/3 (QUIC): `server.http3`/per-listener QUIC listeners,
+  `h3://` upstreams, RFC 9220 WebSocket tunnels
 - Authorization: RBAC, ABAC, OAuth2/OIDC forward authentication, JWT validation (JWKS)
 - Client-certificate authentication (mTLS): verifying downstream clients and presenting client certificates to upstreams
 - Plugin system: WebAssembly plugins (sandboxed, hot-loadable) for request and response filters

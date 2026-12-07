@@ -11,6 +11,13 @@ workflow publishes the matching section as the GitHub release notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Mission feature groups no longer imply release versions** —
+  `MISSION.md`, `docs/ROADMAP.md`, and the upgrade guide now use
+  core/extended feature-set or explicit 1.x terminology and point
+  readers to the changelog for actual release contents
+
 ## [1.9.1] - 2026-12-07
 
 ### Security
