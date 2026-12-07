@@ -1,8 +1,9 @@
-# Verdigris V1 Roadmap
+# Verdigris Core Roadmap
 
-Condensed execution plan for implementing all of `MISSION.md` V1. Each phase
-ends with `cargo fmt --check && cargo clippy -D warnings && cargo test` green
-and one commit. See the mission file for the authoritative spec.
+Condensed execution plan for implementing the core feature set in
+`MISSION.md`. Each phase ends with `cargo fmt --check && cargo clippy -D
+warnings && cargo test` green and one commit. See the mission file for the
+authoritative spec.
 
 ## Architecture invariants
 

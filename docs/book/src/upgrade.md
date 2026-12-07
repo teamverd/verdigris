@@ -7,7 +7,8 @@
   removed fields before rollout. The schema is versioned with the binary;
   `verd schema` prints it.
 - **State**: disk caches and ACME storage are forward-compatible within
-  V1; entries that fail to parse are dropped at rebuild, never fatal.
+  the 1.x series; entries that fail to parse are dropped at rebuild,
+  never fatal.
 - Zero-downtime config changes never need a binary restart — see
   [reload semantics](./admin.md#reload-semantics).
 - **What changed**: each release is documented in the repository's
