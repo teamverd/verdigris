@@ -11,6 +11,27 @@ workflow publishes the matching section as the GitHub release notes.
 
 ## [Unreleased]
 
+### Security
+
+- **`serde_json` bumped to 1.0.157** — fixes RUSTSEC-2026-0649
+  (`RawValue` deserialization bypass) and RUSTSEC-2026-0650 (stack
+  overflow from untrusted nested input); `pin-project-lite` bumped to
+  0.2.19 because 0.2.18 was yanked
+
+### Changed
+
+- **Metrics stack updated** — `metrics` 0.25.1 and
+  `metrics-exporter-prometheus` 0.19.0 (with `metrics-util` 0.21.0)
+  reduce contention in hot-path histogram recording; upstream's striped
+  storage trades additional memory per actively written histogram for
+  less contention
+
+### Build & CI
+
+- **Metrics Dependabot bumps grouped** — future `metrics` and
+  `metrics-exporter-prometheus` updates arrive in one PR because
+  separate PRs compile incompatible versions of the metrics facade
+
 ## [1.9.0] - 2026-11-30
 
 ### Changed

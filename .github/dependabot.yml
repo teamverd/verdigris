@@ -5,9 +5,14 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      # one PR for routine minor+patch bumps; majors still get their own
+      # metrics and its exporter must move in lockstep — separate major PRs
+      # compile two incompatible versions of the metrics facade
+      metrics:
+        patterns: ["metrics", "metrics-exporter-prometheus", "metrics-util"]
+      # one PR for routine minor+patch bumps; other majors still get their own
       minor-patch:
         update-types: ["minor", "patch"]
+        exclude-patterns: ["metrics", "metrics-exporter-prometheus", "metrics-util"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -24,5 +29,8 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      metrics:
+        patterns: ["metrics", "metrics-exporter-prometheus", "metrics-util"]
       minor-patch:
         update-types: ["minor", "patch"]
+        exclude-patterns: ["metrics", "metrics-exporter-prometheus", "metrics-util"]
