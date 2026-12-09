@@ -1,0 +1,2 @@
+acme.directory='w 4w'
+upstream.r.max_connections=8.8
