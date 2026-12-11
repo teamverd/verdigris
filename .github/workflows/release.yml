@@ -37,7 +37,7 @@ jobs:
           key: ${{ matrix.target }}
           lookup-only: true # release builds read caches but never write them
       - run: cargo install cross --locked
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: cargo-deb,cargo-generate-rpm
       # The step env below applies to the host `cross` process too, so
@@ -105,7 +105,7 @@ jobs:
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: cargo-sbom
       - run: cargo sbom > verd-sbom.json
