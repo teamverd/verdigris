@@ -11,6 +11,13 @@ workflow publishes the matching section as the GitHub release notes.
 
 ## [Unreleased]
 
+### Build & CI
+
+- **CI supply-chain gates restored** — `serde` no longer resolves to
+  yanked `1.0.229`, and workflows install Rust with the runner's
+  `rustup` instead of a third-party action whose moving refs broke
+  workflow audits
+
 ## [1.9.1] - 2026-12-07
 
 ### Security

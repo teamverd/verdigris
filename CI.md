@@ -6,6 +6,9 @@ conventions:
 
 - **Pinned actions** — third-party actions are pinned to full-length
   commit SHAs (tag in a trailing comment); Dependabot proposes bumps.
+- **Rust toolchains** — install through the runner image's preinstalled
+  `rustup`, not a third-party setup action whose moving refs can break
+  workflow audits.
 - **Least privilege** — every workflow sets `permissions: {}` at the
   top level; each job grants only what it needs, with a comment
   explaining why.
