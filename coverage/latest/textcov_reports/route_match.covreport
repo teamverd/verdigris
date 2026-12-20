@@ -1,31 +1,31 @@
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes11from_staticCs2Nfugf6KUEZ_4http:
-  171|  1.00k|    pub const fn from_static(bytes: &'static [u8]) -> Self {
-  172|  1.00k|        Bytes {
-  173|  1.00k|            ptr: bytes.as_ptr(),
-  174|  1.00k|            len: bytes.len(),
-  175|  1.00k|            data: AtomicPtr::new(ptr::null_mut()),
-  176|  1.00k|            vtable: &STATIC_VTABLE,
-  177|  1.00k|        }
-  178|  1.00k|    }
+  171|  1.03k|    pub const fn from_static(bytes: &'static [u8]) -> Self {
+  172|  1.03k|        Bytes {
+  173|  1.03k|            ptr: bytes.as_ptr(),
+  174|  1.03k|            len: bytes.len(),
+  175|  1.03k|            data: AtomicPtr::new(ptr::null_mut()),
+  176|  1.03k|            vtable: &STATIC_VTABLE,
+  177|  1.03k|        }
+  178|  1.03k|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes3lenCs2Nfugf6KUEZ_4http:
-  303|  1.50k|    pub const fn len(&self) -> usize {
-  304|  1.50k|        self.len
-  305|  1.50k|    }
+  303|  1.55k|    pub const fn len(&self) -> usize {
+  304|  1.55k|        self.len
+  305|  1.55k|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes3newCs2Nfugf6KUEZ_4http:
-  142|    503|    pub const fn new() -> Self {
+  142|    518|    pub const fn new() -> Self {
   143|       |        // Make it a named const to work around
   144|       |        // "unsizing casts are not allowed in const fn"
   145|       |        const EMPTY: &[u8] = &[];
-  146|    503|        Bytes::from_static(EMPTY)
-  147|    503|    }
+  146|    518|        Bytes::from_static(EMPTY)
+  147|    518|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes8as_sliceCs2Nfugf6KUEZ_4http:
-  649|  1.67k|    fn as_slice(&self) -> &[u8] {
-  650|  1.67k|        unsafe { slice::from_raw_parts(self.ptr, self.len) }
-  651|  1.67k|    }
+  649|  1.71k|    fn as_slice(&self) -> &[u8] {
+  650|  1.71k|        unsafe { slice::from_raw_parts(self.ptr, self.len) }
+  651|  1.71k|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes8is_emptyCs2Nfugf6KUEZ_4http:
-  318|    127|    pub const fn is_empty(&self) -> bool {
-  319|    127|        self.len == 0
-  320|    127|    }
+  318|    125|    pub const fn is_empty(&self) -> bool {
+  319|    125|        self.len == 0
+  320|    125|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes8truncateCs2Nfugf6KUEZ_4http:
   572|      7|    pub fn truncate(&mut self, len: usize) {
   573|      7|        if len == 0 {
@@ -44,62 +44,62 @@ _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes8truncateCs2Nfugf6KUEZ_4http:
   586|      0|        }
   587|      7|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes9inc_startCs2Nfugf6KUEZ_4http:
-  654|    503|    unsafe fn inc_start(&mut self, by: usize) {
+  654|    518|    unsafe fn inc_start(&mut self, by: usize) {
   655|       |        // should already be asserted, but debug assert for tests
-  656|    503|        debug_assert!(self.len >= by, "internal: inc_start out of bounds");
-  657|    503|        self.len -= by;
-  658|    503|        self.ptr = self.ptr.add(by);
-  659|    503|    }
+  656|    518|        debug_assert!(self.len >= by, "internal: inc_start out of bounds");
+  657|    518|        self.len -= by;
+  658|    518|        self.ptr = self.ptr.add(by);
+  659|    518|    }
 _RNvXs3_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesNtNtNtB7_3buf8buf_impl3Buf7advanceCs2Nfugf6KUEZ_4http:
-  698|    503|    fn advance(&mut self, cnt: usize) {
-  699|    503|        assert!(
-  700|    503|            cnt <= self.len(),
+  698|    518|    fn advance(&mut self, cnt: usize) {
+  699|    518|        assert!(
+  700|    518|            cnt <= self.len(),
   701|      0|            "cannot advance past `remaining`: {:?} <= {:?}",
   702|       |            cnt,
   703|      0|            self.len(),
   704|       |        );
   705|       |
-  706|    503|        unsafe {
-  707|    503|            self.inc_start(cnt);
-  708|    503|        }
-  709|    503|    }
+  706|    518|        unsafe {
+  707|    518|            self.inc_start(cnt);
+  708|    518|        }
+  709|    518|    }
 _RNvXs4_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesNtNtNtCs6SNw0SRvItZ_4core3ops5deref5Deref5derefCs2Nfugf6KUEZ_4http:
-  720|  1.67k|    fn deref(&self) -> &[u8] {
-  721|  1.67k|        self.as_slice()
-  722|  1.67k|    }
+  720|  1.71k|    fn deref(&self) -> &[u8] {
+  721|  1.71k|        self.as_slice()
+  722|  1.71k|    }
 _RINvNtCs5Q4KbQ3UoQt_5bytes5bytes7ptr_mapNCNvB2_20promotable_even_drop0EB4_:
- 1601|     87|fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
- 1602|     87|where
- 1603|     87|    F: FnOnce(usize) -> usize,
+ 1601|     83|fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
+ 1602|     83|where
+ 1603|     83|    F: FnOnce(usize) -> usize,
  1604|       |{
- 1605|     87|    let old_addr = ptr as usize;
- 1606|     87|    let new_addr = f(old_addr);
- 1607|     87|    new_addr as *mut u8
- 1608|     87|}
+ 1605|     83|    let old_addr = ptr as usize;
+ 1606|     83|    let new_addr = f(old_addr);
+ 1607|     83|    new_addr as *mut u8
+ 1608|     83|}
 _RINvNtCs5Q4KbQ3UoQt_5bytes5bytes7ptr_mapNCNvB2_21promotable_even_clone0EB4_:
- 1601|     34|fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
- 1602|     34|where
- 1603|     34|    F: FnOnce(usize) -> usize,
+ 1601|     31|fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
+ 1602|     31|where
+ 1603|     31|    F: FnOnce(usize) -> usize,
  1604|       |{
- 1605|     34|    let old_addr = ptr as usize;
- 1606|     34|    let new_addr = f(old_addr);
- 1607|     34|    new_addr as *mut u8
- 1608|     34|}
+ 1605|     31|    let old_addr = ptr as usize;
+ 1606|     31|    let new_addr = f(old_addr);
+ 1607|     31|    new_addr as *mut u8
+ 1608|     31|}
 _RINvNtCs5Q4KbQ3UoQt_5bytes5bytes7ptr_mapNCNvXsF_B2_NtB2_5BytesINtNtCs6SNw0SRvItZ_4core7convert4FromINtNtCshDtJu3Ru83O_5alloc5boxed3BoxShEE4from0EB4_:
- 1601|    121|fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
- 1602|    121|where
- 1603|    121|    F: FnOnce(usize) -> usize,
+ 1601|    114|fn ptr_map<F>(ptr: *mut u8, f: F) -> *mut u8
+ 1602|    114|where
+ 1603|    114|    F: FnOnce(usize) -> usize,
  1604|       |{
- 1605|    121|    let old_addr = ptr as usize;
- 1606|    121|    let new_addr = f(old_addr);
- 1607|    121|    new_addr as *mut u8
- 1608|    121|}
+ 1605|    114|    let old_addr = ptr as usize;
+ 1606|    114|    let new_addr = f(old_addr);
+ 1607|    114|    new_addr as *mut u8
+ 1608|    114|}
 _RNCNvNtCs5Q4KbQ3UoQt_5bytes5bytes20promotable_even_drop0B5_:
- 1274|     87|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
+ 1274|     83|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
 _RNCNvNtCs5Q4KbQ3UoQt_5bytes5bytes21promotable_even_clone0B5_:
- 1197|     34|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
+ 1197|     31|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
 _RNCNvXsF_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB7_5BytesINtNtCs6SNw0SRvItZ_4core7convert4FromINtNtCshDtJu3Ru83O_5alloc5boxed3BoxShEE4from0B9_:
- 1002|    121|            let data = ptr_map(ptr, |addr| addr | KIND_VEC);
+ 1002|    114|            let data = ptr_map(ptr, |addr| addr | KIND_VEC);
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes18new_empty_with_ptr:
   192|      3|    fn new_empty_with_ptr(ptr: *const u8) -> Self {
   193|      3|        debug_assert!(!ptr.is_null());
@@ -116,47 +116,47 @@ _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes18new_empty_with_ptr:
   204|      3|        }
   205|      3|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes3lenB4_:
-  303|    258|    pub const fn len(&self) -> usize {
-  304|    258|        self.len
-  305|    258|    }
+  303|    254|    pub const fn len(&self) -> usize {
+  304|    254|        self.len
+  305|    254|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes8data_mutB4_:
-  662|  1.64k|    fn data_mut(&mut self) -> *mut () {
-  663|  1.64k|        self.data.with_mut(|p| *p)
-  664|  1.64k|    }
+  662|  1.68k|    fn data_mut(&mut self) -> *mut () {
+  663|  1.68k|        self.data.with_mut(|p| *p)
+  664|  1.68k|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes8split_to:
-  526|    127|    pub fn split_to(&mut self, at: usize) -> Self {
-  527|    127|        if at == self.len() {
+  526|    125|    pub fn split_to(&mut self, at: usize) -> Self {
+  527|    125|        if at == self.len() {
   528|      0|            let end_ptr = self.ptr.wrapping_add(at);
   529|      0|            return mem::replace(self, Bytes::new_empty_with_ptr(end_ptr));
-  530|    127|        }
+  530|    125|        }
   531|       |
-  532|    127|        if at == 0 {
+  532|    125|        if at == 0 {
   533|      0|            return Bytes::new_empty_with_ptr(self.ptr);
-  534|    127|        }
+  534|    125|        }
   535|       |
-  536|    127|        assert!(
-  537|    127|            at <= self.len(),
+  536|    125|        assert!(
+  537|    125|            at <= self.len(),
   538|      0|            "split_to out of bounds: {:?} <= {:?}",
   539|       |            at,
   540|      0|            self.len(),
   541|       |        );
   542|       |
-  543|    127|        let mut ret = self.clone();
+  543|    125|        let mut ret = self.clone();
   544|       |
   545|       |        // SAFETY: `at` has been asserted to be <= `self.len()`, and the
   546|       |        // `at == self.len()` and `at == 0` cases were handled above.
-  547|    127|        unsafe { self.inc_start(at) };
+  547|    125|        unsafe { self.inc_start(at) };
   548|       |
-  549|    127|        ret.len = at;
-  550|    127|        ret
-  551|    127|    }
+  549|    125|        ret.len = at;
+  550|    125|        ret
+  551|    125|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes9inc_startB4_:
-  654|    129|    unsafe fn inc_start(&mut self, by: usize) {
+  654|    127|    unsafe fn inc_start(&mut self, by: usize) {
   655|       |        // should already be asserted, but debug assert for tests
-  656|    129|        debug_assert!(self.len >= by, "internal: inc_start out of bounds");
-  657|    129|        self.len -= by;
-  658|    129|        self.ptr = self.ptr.add(by);
-  659|    129|    }
+  656|    127|        debug_assert!(self.len >= by, "internal: inc_start out of bounds");
+  657|    127|        self.len -= by;
+  658|    127|        self.ptr = self.ptr.add(by);
+  659|    127|    }
 _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes9split_off:
   475|      2|    pub fn split_off(&mut self, at: usize) -> Self {
   476|      2|        if at == self.len() {
@@ -185,31 +185,31 @@ _RNvMNtCs5Q4KbQ3UoQt_5bytes5bytesNtB2_5Bytes9split_off:
   499|      2|        ret
   500|      2|    }
 _RNvMsL_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_6Shared11init_to_raw:
- 1338|    416|    fn init_to_raw(b: Box<MaybeUninit<Self>>, v: Self) -> *mut Self {
- 1339|    416|        let shared = Box::into_raw(b).cast::<Self>();
+ 1338|    435|    fn init_to_raw(b: Box<MaybeUninit<Self>>, v: Self) -> *mut Self {
+ 1339|    435|        let shared = Box::into_raw(b).cast::<Self>();
  1340|       |        // SAFETY: The Box has the right layout.
- 1341|    416|        unsafe { shared.write(v) };
- 1342|    416|        shared
- 1343|    416|    }
+ 1341|    435|        unsafe { shared.write(v) };
+ 1342|    435|        shared
+ 1343|    435|    }
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes11shared_drop:
- 1458|    511|unsafe fn shared_drop(shared: *mut (), _ptr: *const u8, _len: usize) {
- 1459|    511|    release_shared(shared.cast());
- 1460|    511|}
+ 1458|    531|unsafe fn shared_drop(shared: *mut (), _ptr: *const u8, _len: usize) {
+ 1459|    531|    release_shared(shared.cast());
+ 1460|    531|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes11static_drop:
- 1097|  1.00k|unsafe fn static_drop(_: *mut (), _: *const u8, _: usize) {
+ 1097|  1.03k|unsafe fn static_drop(_: *mut (), _: *const u8, _: usize) {
  1098|       |    // nothing to drop for &'static [u8]
- 1099|  1.00k|}
+ 1099|  1.03k|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes12shared_clone:
- 1375|     93|unsafe fn shared_clone(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Bytes {
- 1376|     93|    let shared = data.load(Ordering::Relaxed);
- 1377|     93|    shallow_clone_arc(shared as _, ptr, len)
- 1378|     93|}
+ 1375|     94|unsafe fn shared_clone(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Bytes {
+ 1376|     94|    let shared = data.load(Ordering::Relaxed);
+ 1377|     94|    shallow_clone_arc(shared as _, ptr, len)
+ 1378|     94|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes14release_shared:
- 1551|    545|unsafe fn release_shared(ptr: *mut Shared) {
+ 1551|    562|unsafe fn release_shared(ptr: *mut Shared) {
  1552|       |    // `Shared` storage... follow the drop steps from Arc.
- 1553|    545|    if (*ptr).ref_cnt.fetch_sub(1, Ordering::Release) != 1 {
- 1554|    129|        return;
- 1555|    416|    }
+ 1553|    562|    if (*ptr).ref_cnt.fetch_sub(1, Ordering::Release) != 1 {
+ 1554|    127|        return;
+ 1555|    435|    }
  1556|       |
  1557|       |    // This fence is needed to prevent reordering of use of the data and
  1558|       |    // deletion of the data.  Because it is marked `Release`, the decreasing
@@ -231,39 +231,39 @@ _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes14release_shared:
  1574|       |    //
  1575|       |    // Thread sanitizer does not support atomic fences. Use an atomic load
  1576|       |    // instead.
- 1577|    416|    (*ptr).ref_cnt.load(Ordering::Acquire);
+ 1577|    435|    (*ptr).ref_cnt.load(Ordering::Acquire);
  1578|       |
  1579|       |    // Drop the data
- 1580|    416|    drop(Box::from_raw(ptr));
- 1581|    545|}
+ 1580|    435|    drop(Box::from_raw(ptr));
+ 1581|    562|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes16free_boxed_slice:
- 1323|     87|unsafe fn free_boxed_slice(buf: *mut u8, offset: *const u8, len: usize) {
- 1324|     87|    let cap = offset.offset_from(buf) as usize + len;
- 1325|     87|    dealloc(buf, Layout::from_size_align(cap, 1).unwrap())
- 1326|     87|}
+ 1323|     83|unsafe fn free_boxed_slice(buf: *mut u8, offset: *const u8, len: usize) {
+ 1324|     83|    let cap = offset.offset_from(buf) as usize + len;
+ 1325|     83|    dealloc(buf, Layout::from_size_align(cap, 1).unwrap())
+ 1326|     83|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes17shallow_clone_arc:
- 1462|     95|unsafe fn shallow_clone_arc(shared: *mut Shared, ptr: *const u8, len: usize) -> Bytes {
- 1463|     95|    let old_size = (*shared).ref_cnt.fetch_add(1, Ordering::Relaxed);
+ 1462|     96|unsafe fn shallow_clone_arc(shared: *mut Shared, ptr: *const u8, len: usize) -> Bytes {
+ 1463|     96|    let old_size = (*shared).ref_cnt.fetch_add(1, Ordering::Relaxed);
  1464|       |
- 1465|     95|    if old_size > usize::MAX >> 1 {
+ 1465|     96|    if old_size > usize::MAX >> 1 {
  1466|      0|        crate::abort();
- 1467|     95|    }
+ 1467|     96|    }
  1468|       |
- 1469|     95|    Bytes {
- 1470|     95|        ptr,
- 1471|     95|        len,
- 1472|     95|        data: AtomicPtr::new(shared as _),
- 1473|     95|        vtable: &SHARED_VTABLE,
- 1474|     95|    }
- 1475|     95|}
+ 1469|     96|    Bytes {
+ 1470|     96|        ptr,
+ 1471|     96|        len,
+ 1472|     96|        data: AtomicPtr::new(shared as _),
+ 1473|     96|        vtable: &SHARED_VTABLE,
+ 1474|     96|    }
+ 1475|     96|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes17shallow_clone_vec:
- 1478|     34|unsafe fn shallow_clone_vec(
- 1479|     34|    atom: &AtomicPtr<()>,
- 1480|     34|    ptr: *const (),
- 1481|     34|    buf: *mut u8,
- 1482|     34|    offset: *const u8,
- 1483|     34|    len: usize,
- 1484|     34|) -> Bytes {
+ 1478|     31|unsafe fn shallow_clone_vec(
+ 1479|     31|    atom: &AtomicPtr<()>,
+ 1480|     31|    ptr: *const (),
+ 1481|     31|    buf: *mut u8,
+ 1482|     31|    offset: *const u8,
+ 1483|     31|    len: usize,
+ 1484|     31|) -> Bytes {
  1485|       |    // If the buffer is still tracked in a `Vec<u8>`. It is time to
  1486|       |    // promote the vec to an `Arc`. This could potentially be called
  1487|       |    // concurrently, so some care must be taken.
@@ -275,22 +275,22 @@ _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes17shallow_clone_vec:
  1493|       |    // updated and since the buffer hasn't been promoted to an
  1494|       |    // `Arc`, those three fields still are the components of the
  1495|       |    // vector.
- 1496|     34|    let shared = Box::new(MaybeUninit::<Shared>::uninit());
- 1497|     34|    let shared = Shared::init_to_raw(
- 1498|     34|        shared,
- 1499|     34|        Shared {
- 1500|     34|            buf,
- 1501|     34|            cap: offset.offset_from(buf) as usize + len,
- 1502|     34|            // Initialize refcount to 2. One for this reference, and one
- 1503|     34|            // for the new clone that will be returned from
- 1504|     34|            // `shallow_clone`.
- 1505|     34|            ref_cnt: AtomicUsize::new(2),
- 1506|     34|        },
+ 1496|     31|    let shared = Box::new(MaybeUninit::<Shared>::uninit());
+ 1497|     31|    let shared = Shared::init_to_raw(
+ 1498|     31|        shared,
+ 1499|     31|        Shared {
+ 1500|     31|            buf,
+ 1501|     31|            cap: offset.offset_from(buf) as usize + len,
+ 1502|     31|            // Initialize refcount to 2. One for this reference, and one
+ 1503|     31|            // for the new clone that will be returned from
+ 1504|     31|            // `shallow_clone`.
+ 1505|     31|            ref_cnt: AtomicUsize::new(2),
+ 1506|     31|        },
  1507|       |    );
  1508|       |
  1509|       |    // The pointer should be aligned, so this assert should
  1510|       |    // always succeed.
- 1511|     34|    debug_assert!(
+ 1511|     31|    debug_assert!(
  1512|      0|        0 == (shared as usize & KIND_MASK),
  1513|      0|        "internal: Box<Shared> should have an aligned pointer",
  1514|       |    );
@@ -304,17 +304,17 @@ _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes17shallow_clone_vec:
  1522|       |    // ordering will synchronize with the `compare_exchange`
  1523|       |    // that happened in the other thread and the `Shared`
  1524|       |    // pointed to by `actual` will be visible.
- 1525|     34|    match atom.compare_exchange(ptr as _, shared as _, Ordering::AcqRel, Ordering::Acquire) {
- 1526|     34|        Ok(actual) => {
- 1527|     34|            debug_assert!(core::ptr::eq(actual, ptr));
+ 1525|     31|    match atom.compare_exchange(ptr as _, shared as _, Ordering::AcqRel, Ordering::Acquire) {
+ 1526|     31|        Ok(actual) => {
+ 1527|     31|            debug_assert!(core::ptr::eq(actual, ptr));
  1528|       |            // The upgrade was successful, the new handle can be
  1529|       |            // returned.
- 1530|     34|            Bytes {
- 1531|     34|                ptr: offset,
- 1532|     34|                len,
- 1533|     34|                data: AtomicPtr::new(shared as _),
- 1534|     34|                vtable: &SHARED_VTABLE,
- 1535|     34|            }
+ 1530|     31|            Bytes {
+ 1531|     31|                ptr: offset,
+ 1532|     31|                len,
+ 1533|     31|                data: AtomicPtr::new(shared as _),
+ 1534|     31|                vtable: &SHARED_VTABLE,
+ 1535|     31|            }
  1536|       |        }
  1537|      0|        Err(actual) => {
  1538|       |            // The upgrade failed, a concurrent clone happened. Release
@@ -328,100 +328,100 @@ _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes17shallow_clone_vec:
  1546|      0|            shallow_clone_arc(actual as _, offset, len)
  1547|       |        }
  1548|       |    }
- 1549|     34|}
+ 1549|     31|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes18without_provenance:
  1610|      3|fn without_provenance(ptr: usize) -> *const u8 {
  1611|      3|    core::ptr::null::<u8>().wrapping_add(ptr)
  1612|      3|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes20promotable_even_drop:
- 1267|    121|unsafe fn promotable_even_drop(shared: *mut (), ptr: *const u8, len: usize) {
- 1268|    121|    let kind = shared as usize & KIND_MASK;
+ 1267|    114|unsafe fn promotable_even_drop(shared: *mut (), ptr: *const u8, len: usize) {
+ 1268|    114|    let kind = shared as usize & KIND_MASK;
  1269|       |
- 1270|    121|    if kind == KIND_ARC {
- 1271|     34|        release_shared(shared.cast());
- 1272|     34|    } else {
- 1273|     87|        debug_assert_eq!(kind, KIND_VEC);
- 1274|     87|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
- 1275|     87|        free_boxed_slice(buf, ptr, len);
+ 1270|    114|    if kind == KIND_ARC {
+ 1271|     31|        release_shared(shared.cast());
+ 1272|     31|    } else {
+ 1273|     83|        debug_assert_eq!(kind, KIND_VEC);
+ 1274|     83|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
+ 1275|     83|        free_boxed_slice(buf, ptr, len);
  1276|       |    }
- 1277|    121|}
+ 1277|    114|}
 _RNvNtCs5Q4KbQ3UoQt_5bytes5bytes21promotable_even_clone:
- 1189|     36|unsafe fn promotable_even_clone(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Bytes {
- 1190|     36|    let shared = data.load(Ordering::Acquire);
- 1191|     36|    let kind = shared as usize & KIND_MASK;
+ 1189|     33|unsafe fn promotable_even_clone(data: &AtomicPtr<()>, ptr: *const u8, len: usize) -> Bytes {
+ 1190|     33|    let shared = data.load(Ordering::Acquire);
+ 1191|     33|    let kind = shared as usize & KIND_MASK;
  1192|       |
- 1193|     36|    if kind == KIND_ARC {
+ 1193|     33|    if kind == KIND_ARC {
  1194|      2|        shallow_clone_arc(shared.cast(), ptr, len)
  1195|       |    } else {
- 1196|     34|        debug_assert_eq!(kind, KIND_VEC);
- 1197|     34|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
- 1198|     34|        shallow_clone_vec(data, shared, buf, ptr, len)
+ 1196|     31|        debug_assert_eq!(kind, KIND_VEC);
+ 1197|     31|        let buf = ptr_map(shared.cast(), |addr| addr & !KIND_MASK);
+ 1198|     31|        shallow_clone_vec(data, shared, buf, ptr, len)
  1199|       |    }
- 1200|     36|}
+ 1200|     33|}
 _RNvXs1_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesNtNtNtCs6SNw0SRvItZ_4core3ops4drop4Drop4dropB7_:
-  673|  1.64k|    fn drop(&mut self) {
-  674|  1.64k|        let data = self.data_mut();
-  675|  1.64k|        unsafe { (self.vtable.drop)(data, self.ptr, self.len) }
-  676|  1.64k|    }
+  673|  1.68k|    fn drop(&mut self) {
+  674|  1.68k|        let data = self.data_mut();
+  675|  1.68k|        unsafe { (self.vtable.drop)(data, self.ptr, self.len) }
+  676|  1.68k|    }
 _RNvXs2_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesNtNtCs6SNw0SRvItZ_4core5clone5Clone5cloneB7_:
-  681|    129|    fn clone(&self) -> Bytes {
-  682|    129|        unsafe { (self.vtable.clone)(&self.data, self.ptr, self.len) }
-  683|    129|    }
+  681|    127|    fn clone(&self) -> Bytes {
+  682|    127|        unsafe { (self.vtable.clone)(&self.data, self.ptr, self.len) }
+  683|    127|    }
 _RNvXsE_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesINtNtCs6SNw0SRvItZ_4core7convert4FromINtNtCshDtJu3Ru83O_5alloc3vec3VechEE4from:
-  953|    503|    fn from(vec: Vec<u8>) -> Bytes {
+  953|    518|    fn from(vec: Vec<u8>) -> Bytes {
   954|       |        // Avoid an extra allocation if possible.
-  955|    503|        if vec.len() == vec.capacity() {
-  956|    121|            return Bytes::from(vec.into_boxed_slice());
-  957|    382|        }
+  955|    518|        if vec.len() == vec.capacity() {
+  956|    114|            return Bytes::from(vec.into_boxed_slice());
+  957|    404|        }
   958|       |
-  959|    382|        let shared = Box::new(MaybeUninit::<Shared>::uninit());
-  960|    382|        let mut vec = ManuallyDrop::new(vec);
-  961|    382|        let ptr = vec.as_mut_ptr();
-  962|    382|        let len = vec.len();
-  963|    382|        let cap = vec.capacity();
+  959|    404|        let shared = Box::new(MaybeUninit::<Shared>::uninit());
+  960|    404|        let mut vec = ManuallyDrop::new(vec);
+  961|    404|        let ptr = vec.as_mut_ptr();
+  962|    404|        let len = vec.len();
+  963|    404|        let cap = vec.capacity();
   964|       |
-  965|    382|        let shared = Shared::init_to_raw(
-  966|    382|            shared,
-  967|    382|            Shared {
-  968|    382|                buf: ptr,
-  969|    382|                cap,
-  970|    382|                ref_cnt: AtomicUsize::new(1),
-  971|    382|            },
+  965|    404|        let shared = Shared::init_to_raw(
+  966|    404|            shared,
+  967|    404|            Shared {
+  968|    404|                buf: ptr,
+  969|    404|                cap,
+  970|    404|                ref_cnt: AtomicUsize::new(1),
+  971|    404|            },
   972|       |        );
   973|       |
   974|       |        // The pointer should be aligned, so this assert should
   975|       |        // always succeed.
-  976|    382|        debug_assert!(
+  976|    404|        debug_assert!(
   977|      0|            0 == (shared as usize & KIND_MASK),
   978|      0|            "internal: Box<Shared> should have an aligned pointer",
   979|       |        );
-  980|    382|        Bytes {
-  981|    382|            ptr,
-  982|    382|            len,
-  983|    382|            data: AtomicPtr::new(shared as _),
-  984|    382|            vtable: &SHARED_VTABLE,
-  985|    382|        }
-  986|    503|    }
+  980|    404|        Bytes {
+  981|    404|            ptr,
+  982|    404|            len,
+  983|    404|            data: AtomicPtr::new(shared as _),
+  984|    404|            vtable: &SHARED_VTABLE,
+  985|    404|        }
+  986|    518|    }
 _RNvXsF_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesINtNtCs6SNw0SRvItZ_4core7convert4FromINtNtCshDtJu3Ru83O_5alloc5boxed3BoxShEE4from:
-  990|    121|    fn from(slice: Box<[u8]>) -> Bytes {
+  990|    114|    fn from(slice: Box<[u8]>) -> Bytes {
   991|       |        // Box<[u8]> doesn't contain a heap allocation for empty slices,
   992|       |        // so the pointer isn't aligned enough for the KIND_VEC stashing to
   993|       |        // work.
-  994|    121|        if slice.is_empty() {
+  994|    114|        if slice.is_empty() {
   995|      0|            return Bytes::new();
-  996|    121|        }
+  996|    114|        }
   997|       |
-  998|    121|        let len = slice.len();
-  999|    121|        let ptr = Box::into_raw(slice) as *mut u8;
+  998|    114|        let len = slice.len();
+  999|    114|        let ptr = Box::into_raw(slice) as *mut u8;
  1000|       |
- 1001|    121|        if ptr as usize & 0x1 == 0 {
- 1002|    121|            let data = ptr_map(ptr, |addr| addr | KIND_VEC);
- 1003|    121|            Bytes {
- 1004|    121|                ptr,
- 1005|    121|                len,
- 1006|    121|                data: AtomicPtr::new(data.cast()),
- 1007|    121|                vtable: &PROMOTABLE_EVEN_VTABLE,
- 1008|    121|            }
+ 1001|    114|        if ptr as usize & 0x1 == 0 {
+ 1002|    114|            let data = ptr_map(ptr, |addr| addr | KIND_VEC);
+ 1003|    114|            Bytes {
+ 1004|    114|                ptr,
+ 1005|    114|                len,
+ 1006|    114|                data: AtomicPtr::new(data.cast()),
+ 1007|    114|                vtable: &PROMOTABLE_EVEN_VTABLE,
+ 1008|    114|            }
  1009|       |        } else {
  1010|      0|            Bytes {
  1011|      0|                ptr,
@@ -430,23 +430,23 @@ _RNvXsF_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesINtNtCs6SNw0SRvItZ_4core7convert4
  1014|      0|                vtable: &PROMOTABLE_ODD_VTABLE,
  1015|      0|            }
  1016|       |        }
- 1017|    121|    }
+ 1017|    114|    }
 _RNvXsH_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_5BytesINtNtCs6SNw0SRvItZ_4core7convert4FromNtNtCshDtJu3Ru83O_5alloc6string6StringE4from:
- 1044|    503|    fn from(s: String) -> Bytes {
- 1045|    503|        Bytes::from(s.into_bytes())
- 1046|    503|    }
+ 1044|    518|    fn from(s: String) -> Bytes {
+ 1045|    518|        Bytes::from(s.into_bytes())
+ 1046|    518|    }
 _RNvXsM_NtCs5Q4KbQ3UoQt_5bytes5bytesNtB5_6SharedNtNtNtCs6SNw0SRvItZ_4core3ops4drop4Drop4drop:
- 1347|    416|    fn drop(&mut self) {
- 1348|    416|        unsafe { dealloc(self.buf, Layout::from_size_align(self.cap, 1).unwrap()) }
- 1349|    416|    }
+ 1347|    435|    fn drop(&mut self) {
+ 1348|    435|        unsafe { dealloc(self.buf, Layout::from_size_align(self.cap, 1).unwrap()) }
+ 1349|    435|    }
 
 _RINvXNtNtNtCs5Q4KbQ3UoQt_5bytes4loom4sync6atomicINtNtNtCs6SNw0SRvItZ_4core4sync6atomic9AtomicPtruEINtB3_9AtomicMutuE8with_mutNCNvMNtB9_5bytesNtB24_5Bytes8data_mut0OuEB9_:
-   16|  1.64k|            fn with_mut<F, R>(&mut self, f: F) -> R
-   17|  1.64k|            where
-   18|  1.64k|                F: FnOnce(&mut *mut T) -> R,
+   16|  1.68k|            fn with_mut<F, R>(&mut self, f: F) -> R
+   17|  1.68k|            where
+   18|  1.68k|                F: FnOnce(&mut *mut T) -> R,
    19|       |            {
-   20|  1.64k|                f(self.get_mut())
-   21|  1.64k|            }
+   20|  1.68k|                f(self.get_mut())
+   21|  1.68k|            }
 
 _RNvMs0_NtCs8J4MgsuFnjQ_15crossbeam_utils12cache_paddedINtB5_11CachePaddedINtNtCs7gjuif5iNxg_8lock_api6rwlock6RwLockNtNtCs8IQP2jvxLaW_7dashmap4lock9RawRwLockINtNtNtCs6F2Yg2UrVEZ_9hashbrown3raw5inner8RawTableTTjtEINtNtB1T_4util11SharedValueNtNtCslswT9HzdPzn_7metrics7handles7CounterEEEEE3newCscMJgsM7Ilbw_4verd:
   171|     48|    pub const fn new(t: T) -> CachePadded<T> {
@@ -570,15 +570,15 @@ _RNvMs6_NtNtCs6F2Yg2UrVEZ_9hashbrown3raw5innerINtB5_8RawTableTTjtEINtNtCs8IQP2jv
   905|     48|    }
 
 _RNvMNtCs2Nfugf6KUEZ_4http8byte_strNtB2_7ByteStr11from_staticB4_:
-   21|    503|    pub const fn from_static(val: &'static str) -> ByteStr {
-   22|    503|        ByteStr {
-   23|    503|            // Invariant: val is a str so contains valid UTF-8.
-   24|    503|            bytes: Bytes::from_static(val.as_bytes()),
-   25|    503|        }
-   26|    503|    }
+   21|    518|    pub const fn from_static(val: &'static str) -> ByteStr {
+   22|    518|        ByteStr {
+   23|    518|            // Invariant: val is a str so contains valid UTF-8.
+   24|    518|            bytes: Bytes::from_static(val.as_bytes()),
+   25|    518|        }
+   26|    518|    }
 _RNvMNtCs2Nfugf6KUEZ_4http8byte_strNtB2_7ByteStr19from_utf8_uncheckedB4_:
-   35|    203|    pub unsafe fn from_utf8_unchecked(bytes: Bytes) -> ByteStr {
-   36|    203|        if cfg!(debug_assertions) {
+   35|    200|    pub unsafe fn from_utf8_unchecked(bytes: Bytes) -> ByteStr {
+   36|    200|        if cfg!(debug_assertions) {
    37|      0|            match str::from_utf8(&bytes) {
    38|      0|                Ok(_) => (),
    39|      0|                Err(err) => panic!(
@@ -586,54 +586,54 @@ _RNvMNtCs2Nfugf6KUEZ_4http8byte_strNtB2_7ByteStr19from_utf8_uncheckedB4_:
    41|       |                    err, bytes
    42|       |                ),
    43|       |            }
-   44|    203|        }
+   44|    200|        }
    45|       |        // Invariant: assumed by the safety requirements of this function.
-   46|    203|        ByteStr { bytes }
-   47|    203|    }
+   46|    200|        ByteStr { bytes }
+   47|    200|    }
 _RNvMNtCs2Nfugf6KUEZ_4http8byte_strNtB2_7ByteStr3newB4_:
-   13|    503|    pub fn new() -> ByteStr {
-   14|    503|        ByteStr {
-   15|    503|            // Invariant: the empty slice is trivially valid UTF-8.
-   16|    503|            bytes: Bytes::new(),
-   17|    503|        }
-   18|    503|    }
+   13|    518|    pub fn new() -> ByteStr {
+   14|    518|        ByteStr {
+   15|    518|            // Invariant: the empty slice is trivially valid UTF-8.
+   16|    518|            bytes: Bytes::new(),
+   17|    518|        }
+   18|    518|    }
 _RNvMNtCs2Nfugf6KUEZ_4http8byte_strNtB2_7ByteStr9from_utf8:
-   49|     40|    pub(crate) fn from_utf8(bytes: Bytes) -> Result<ByteStr, std::str::Utf8Error> {
-   50|     40|        str::from_utf8(&bytes)?;
+   49|     38|    pub(crate) fn from_utf8(bytes: Bytes) -> Result<ByteStr, std::str::Utf8Error> {
+   50|     38|        str::from_utf8(&bytes)?;
    51|       |        // Invariant: just checked is utf8
-   52|     40|        Ok(ByteStr { bytes })
-   53|     40|    }
+   52|     38|        Ok(ByteStr { bytes })
+   53|     38|    }
 
 _RNvXs5_NtCs2Nfugf6KUEZ_4http5errorNtB5_5ErrorINtNtCs6SNw0SRvItZ_4core7convert4FromNtNtB7_3uri10InvalidUriE4from:
-  111|    387|    fn from(err: uri::InvalidUri) -> Error {
-  112|    387|        Error {
-  113|    387|            inner: ErrorKind::Uri(err),
-  114|    387|        }
-  115|    387|    }
+  111|    405|    fn from(err: uri::InvalidUri) -> Error {
+  112|    405|        Error {
+  113|    405|            inner: ErrorKind::Uri(err),
+  114|    405|        }
+  115|    405|    }
 
 _RNvXs_NtNtCs2Nfugf6KUEZ_4http6header3mapNtB4_9HeaderMapNtNtCs6SNw0SRvItZ_4core7default7Default7defaultB8_:
-  513|    503|    fn default() -> Self {
-  514|    503|        HeaderMap {
-  515|    503|            indices: Box::new([]), // as a ZST, this doesn't actually allocate anything
-  516|    503|            entries: Vec::new(),
-  517|    503|            cold: None,
-  518|    503|        }
-  519|    503|    }
+  513|    518|    fn default() -> Self {
+  514|    518|        HeaderMap {
+  515|    518|            indices: Box::new([]), // as a ZST, this doesn't actually allocate anything
+  516|    518|            entries: Vec::new(),
+  517|    518|            cold: None,
+  518|    518|        }
+  519|    518|    }
 
 _RNvXsc_NtCs2Nfugf6KUEZ_4http6methodNtB5_6MethodINtNtCs6SNw0SRvItZ_4core7convert7TryFromRShE8try_fromCsaohvo3Kt4K_11route_match:
-  282|    503|    fn try_from(t: &[u8]) -> Result<Self, Self::Error> {
-  283|    503|        Method::from_bytes(t)
-  284|    503|    }
+  282|    518|    fn try_from(t: &[u8]) -> Result<Self, Self::Error> {
+  283|    518|        Method::from_bytes(t)
+  284|    518|    }
 _RNvXsd_NtCs2Nfugf6KUEZ_4http6methodNtB5_6MethodINtNtCs6SNw0SRvItZ_4core7convert7TryFromReE8try_fromCsaohvo3Kt4K_11route_match:
-  291|    503|    fn try_from(t: &str) -> Result<Self, Self::Error> {
-  292|    503|        TryFrom::try_from(t.as_bytes())
-  293|    503|    }
+  291|    518|    fn try_from(t: &str) -> Result<Self, Self::Error> {
+  292|    518|        TryFrom::try_from(t.as_bytes())
+  293|    518|    }
 _RNvMNtCs2Nfugf6KUEZ_4http6methodNtB2_6Method10from_bytes:
-  102|    503|    pub fn from_bytes(src: &[u8]) -> Result<Method, InvalidMethod> {
-  103|    503|        match src.len() {
+  102|    518|    pub fn from_bytes(src: &[u8]) -> Result<Method, InvalidMethod> {
+  103|    518|        match src.len() {
   104|      0|            0 => Err(InvalidMethod::new()),
-  105|    503|            3 => match src {
-  106|    503|                b"GET" => Ok(Method(Get)),
+  105|    518|            3 => match src {
+  106|    518|                b"GET" => Ok(Method(Get)),
   107|      0|                b"PUT" => Ok(Method(Put)),
   108|      0|                _ => Method::extension_inline(src),
   109|       |            },
@@ -667,99 +667,99 @@ _RNvMNtCs2Nfugf6KUEZ_4http6methodNtB2_6Method10from_bytes:
   137|       |                }
   138|       |            }
   139|       |        }
-  140|    503|    }
+  140|    518|    }
 _RNvXsa_NtCs2Nfugf6KUEZ_4http6methodNtB5_6MethodNtNtCs6SNw0SRvItZ_4core7default7Default7defaultB7_:
-  266|    503|    fn default() -> Method {
-  267|    503|        Method::GET
-  268|    503|    }
+  266|    518|    fn default() -> Method {
+  267|    518|        Method::GET
+  268|    518|    }
 
 _RNvMNtCs2Nfugf6KUEZ_4http7requestINtB2_7RequestuE7builderCsaohvo3Kt4K_11route_match:
-  208|    503|    pub fn builder() -> Builder {
-  209|    503|        Builder::new()
-  210|    503|    }
+  208|    518|    pub fn builder() -> Builder {
+  209|    518|        Builder::new()
+  210|    518|    }
 _RNvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB5_7Builder3newCsaohvo3Kt4K_11route_match:
-  748|    503|    pub fn new() -> Builder {
-  749|    503|        Builder::default()
-  750|    503|    }
+  748|    518|    pub fn new() -> Builder {
+  749|    518|        Builder::default()
+  750|    518|    }
 _RNvXs5_NtCs2Nfugf6KUEZ_4http7requestNtB5_7BuilderNtNtCs6SNw0SRvItZ_4core7default7Default7defaultCsaohvo3Kt4K_11route_match:
- 1052|    503|    fn default() -> Builder {
- 1053|    503|        Builder {
- 1054|    503|            inner: Ok(Parts::new()),
- 1055|    503|        }
- 1056|    503|    }
+ 1052|    518|    fn default() -> Builder {
+ 1053|    518|        Builder {
+ 1054|    518|            inner: Ok(Parts::new()),
+ 1055|    518|        }
+ 1056|    518|    }
 _RINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB6_7Builder6methodReECsaohvo3Kt4K_11route_match:
-  766|    503|    pub fn method<T>(self, method: T) -> Builder
-  767|    503|    where
-  768|    503|        T: TryInto<Method>,
-  769|    503|        <T as TryInto<Method>>::Error: Into<crate::Error>,
+  766|    518|    pub fn method<T>(self, method: T) -> Builder
+  767|    518|    where
+  768|    518|        T: TryInto<Method>,
+  769|    518|        <T as TryInto<Method>>::Error: Into<crate::Error>,
   770|       |    {
-  771|    503|        self.and_then(move |mut head| {
+  771|    518|        self.and_then(move |mut head| {
   772|       |            let method = method.try_into().map_err(Into::into)?;
   773|       |            head.method = method;
   774|       |            Ok(head)
   775|       |        })
-  776|    503|    }
+  776|    518|    }
 _RINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB6_7Builder8and_thenNCINvB2_6methodReE0ECsaohvo3Kt4K_11route_match:
- 1040|    503|    fn and_then<F>(self, func: F) -> Self
- 1041|    503|    where
- 1042|    503|        F: FnOnce(Parts) -> Result<Parts>,
+ 1040|    518|    fn and_then<F>(self, func: F) -> Self
+ 1041|    518|    where
+ 1042|    518|        F: FnOnce(Parts) -> Result<Parts>,
  1043|       |    {
- 1044|    503|        Builder {
- 1045|    503|            inner: self.inner.and_then(func),
- 1046|    503|        }
- 1047|    503|    }
+ 1044|    518|        Builder {
+ 1045|    518|            inner: self.inner.and_then(func),
+ 1046|    518|        }
+ 1047|    518|    }
 _RNCINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB8_7Builder6methodReE0Csaohvo3Kt4K_11route_match:
-  771|    503|        self.and_then(move |mut head| {
-  772|    503|            let method = method.try_into().map_err(Into::into)?;
-  773|    503|            head.method = method;
-  774|    503|            Ok(head)
-  775|    503|        })
+  771|    518|        self.and_then(move |mut head| {
+  772|    518|            let method = method.try_into().map_err(Into::into)?;
+  773|    518|            head.method = method;
+  774|    518|            Ok(head)
+  775|    518|        })
 _RINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB6_7Builder3uriNtNtCshDtJu3Ru83O_5alloc6string6StringECscMJgsM7Ilbw_4verd:
-  811|    503|    pub fn uri<T>(self, uri: T) -> Builder
-  812|    503|    where
-  813|    503|        T: TryInto<Uri>,
-  814|    503|        <T as TryInto<Uri>>::Error: Into<crate::Error>,
+  811|    518|    pub fn uri<T>(self, uri: T) -> Builder
+  812|    518|    where
+  813|    518|        T: TryInto<Uri>,
+  814|    518|        <T as TryInto<Uri>>::Error: Into<crate::Error>,
   815|       |    {
-  816|    503|        self.and_then(move |mut head| {
+  816|    518|        self.and_then(move |mut head| {
   817|       |            head.uri = uri.try_into().map_err(Into::into)?;
   818|       |            Ok(head)
   819|       |        })
-  820|    503|    }
+  820|    518|    }
 _RINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB6_7Builder8and_thenNCINvB2_3uriNtNtCshDtJu3Ru83O_5alloc6string6StringE0ECscMJgsM7Ilbw_4verd:
- 1040|    503|    fn and_then<F>(self, func: F) -> Self
- 1041|    503|    where
- 1042|    503|        F: FnOnce(Parts) -> Result<Parts>,
+ 1040|    518|    fn and_then<F>(self, func: F) -> Self
+ 1041|    518|    where
+ 1042|    518|        F: FnOnce(Parts) -> Result<Parts>,
  1043|       |    {
- 1044|    503|        Builder {
- 1045|    503|            inner: self.inner.and_then(func),
- 1046|    503|        }
- 1047|    503|    }
+ 1044|    518|        Builder {
+ 1045|    518|            inner: self.inner.and_then(func),
+ 1046|    518|        }
+ 1047|    518|    }
 _RNCINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB8_7Builder3uriNtNtCshDtJu3Ru83O_5alloc6string6StringE0CscMJgsM7Ilbw_4verd:
-  816|    503|        self.and_then(move |mut head| {
-  817|    503|            head.uri = uri.try_into().map_err(Into::into)?;
-  818|    116|            Ok(head)
-  819|    503|        })
+  816|    518|        self.and_then(move |mut head| {
+  817|    518|            head.uri = uri.try_into().map_err(Into::into)?;
+  818|    113|            Ok(head)
+  819|    518|        })
 _RINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB6_7Builder4bodyuECsutUa89LgDU_2h2:
- 1034|    503|    pub fn body<T>(self, body: T) -> Result<Request<T>> {
- 1035|    503|        self.inner.map(move |head| Request { head, body })
- 1036|    503|    }
+ 1034|    518|    pub fn body<T>(self, body: T) -> Result<Request<T>> {
+ 1035|    518|        self.inner.map(move |head| Request { head, body })
+ 1036|    518|    }
 _RNCINvMs4_NtCs2Nfugf6KUEZ_4http7requestNtB8_7Builder4bodyuE0CsutUa89LgDU_2h2:
- 1035|    116|        self.inner.map(move |head| Request { head, body })
+ 1035|    113|        self.inner.map(move |head| Request { head, body })
 _RNvMs_NtCs2Nfugf6KUEZ_4http7requestINtB4_7RequestuE10into_partsCsutUa89LgDU_2h2:
-  658|    116|    pub fn into_parts(self) -> (Parts, T) {
-  659|    116|        (self.head, self.body)
-  660|    116|    }
+  658|    113|    pub fn into_parts(self) -> (Parts, T) {
+  659|    113|        (self.head, self.body)
+  660|    113|    }
 _RNvMs2_NtCs2Nfugf6KUEZ_4http7requestNtB5_5Parts3new:
-  709|    503|    fn new() -> Parts {
-  710|    503|        Parts {
-  711|    503|            method: Method::default(),
-  712|    503|            uri: Uri::default(),
-  713|    503|            version: Version::default(),
-  714|    503|            headers: HeaderMap::default(),
-  715|    503|            extensions: Extensions::default(),
-  716|    503|            _priv: (),
-  717|    503|        }
-  718|    503|    }
+  709|    518|    fn new() -> Parts {
+  710|    518|        Parts {
+  711|    518|            method: Method::default(),
+  712|    518|            uri: Uri::default(),
+  713|    518|            version: Version::default(),
+  714|    518|            headers: HeaderMap::default(),
+  715|    518|            extensions: Extensions::default(),
+  716|    518|            _priv: (),
+  717|    518|        }
+  718|    518|    }
 
 _RNvMNtCs2Nfugf6KUEZ_4http6statusNtB2_10StatusCode8from_u16CscMJgsM7Ilbw_4verd:
    73|      3|    pub const fn from_u16(src: u16) -> Result<StatusCode, InvalidStatusCode> {
@@ -772,28 +772,28 @@ _RNvMNtCs2Nfugf6KUEZ_4http6statusNtB2_10StatusCode8from_u16CscMJgsM7Ilbw_4verd:
    80|      3|    }
 
 _RNCNvMNtNtCs2Nfugf6KUEZ_4http3uri9authorityNtB4_9Authority5parse0B8_:
-   89|    236|        validate_authority_bytes(s).map_err(|e| {
-   90|    236|            match e {
+   89|    254|        validate_authority_bytes(s).map_err(|e| {
+   90|    254|            match e {
    91|      0|                AuthorityError::Empty => ErrorKind::Empty,
-   92|    205|                AuthorityError::InvalidUriChar => ErrorKind::InvalidUriChar,
+   92|    222|                AuthorityError::InvalidUriChar => ErrorKind::InvalidUriChar,
    93|       |                AuthorityError::InvalidAuthority
    94|       |                | AuthorityError::MismatchedBrackets
    95|       |                | AuthorityError::InvalidBracketUsage
    96|       |                | AuthorityError::EmptyAfterAt
    97|       |                | AuthorityError::InvalidPercent
-   98|     31|                | AuthorityError::TooManyColons => ErrorKind::InvalidAuthority,
+   98|     32|                | AuthorityError::TooManyColons => ErrorKind::InvalidAuthority,
    99|       |            }
-  100|    236|            .into()
-  101|    236|        })
+  100|    254|            .into()
+  101|    254|        })
 _RNvMNtNtCs2Nfugf6KUEZ_4http3uri9authorityNtB2_9Authority5empty:
-   31|    503|    pub(super) fn empty() -> Self {
-   32|    503|        Authority {
-   33|    503|            data: ByteStr::new(),
-   34|    503|        }
-   35|    503|    }
+   31|    518|    pub(super) fn empty() -> Self {
+   32|    518|        Authority {
+   33|    518|            data: ByteStr::new(),
+   34|    518|        }
+   35|    518|    }
 _RNvMNtNtCs2Nfugf6KUEZ_4http3uri9authorityNtB2_9Authority5parse:
-   88|    503|    pub(super) fn parse(s: &[u8]) -> Result<usize, InvalidUri> {
-   89|    503|        validate_authority_bytes(s).map_err(|e| {
+   88|    518|    pub(super) fn parse(s: &[u8]) -> Result<usize, InvalidUri> {
+   89|    518|        validate_authority_bytes(s).map_err(|e| {
    90|       |            match e {
    91|       |                AuthorityError::Empty => ErrorKind::Empty,
    92|       |                AuthorityError::InvalidUriChar => ErrorKind::InvalidUriChar,
@@ -806,124 +806,124 @@ _RNvMNtNtCs2Nfugf6KUEZ_4http3uri9authorityNtB2_9Authority5parse:
    99|       |            }
   100|       |            .into()
   101|       |        })
-  102|    503|    }
+  102|    518|    }
 _RNvNtNtCs2Nfugf6KUEZ_4http3uri9authority24validate_authority_bytes:
-  494|    503|const fn validate_authority_bytes(s: &[u8]) -> Result<usize, AuthorityError> {
-  495|    503|    if s.is_empty() {
+  494|    518|const fn validate_authority_bytes(s: &[u8]) -> Result<usize, AuthorityError> {
+  495|    518|    if s.is_empty() {
   496|      0|        return Err(AuthorityError::Empty);
-  497|    503|    }
+  497|    518|    }
   498|       |
-  499|    503|    let mut colon_cnt: u32 = 0;
-  500|    503|    let mut start_bracket = false;
-  501|    503|    let mut end_bracket = false;
-  502|    503|    let mut has_percent = false;
-  503|    503|    let mut end = s.len();
-  504|    503|    let mut at_sign_pos: usize = s.len();
+  499|    518|    let mut colon_cnt: u32 = 0;
+  500|    518|    let mut start_bracket = false;
+  501|    518|    let mut end_bracket = false;
+  502|    518|    let mut has_percent = false;
+  503|    518|    let mut end = s.len();
+  504|    518|    let mut at_sign_pos: usize = s.len();
   505|       |    const MAX_COLONS: u32 = 8; // e.g., [FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:80
   506|       |
-  507|    503|    let mut i = 0;
+  507|    518|    let mut i = 0;
   508|       |    // Among other things, this loop checks that every byte in s up to the
   509|       |    // first '/', '?', or '#' is a valid URI character (or in some contexts,
   510|       |    // a '%'). This means that each such byte is a valid single-byte UTF-8
   511|       |    // code point.
-  512|  1.56k|    while i < s.len() {
-  513|  1.56k|        let b = s[i];
-  514|  1.56k|        let ch = AUTHORITY_MAP[b as usize];
+  512|  1.57k|    while i < s.len() {
+  513|  1.57k|        let b = s[i];
+  514|  1.57k|        let ch = AUTHORITY_MAP[b as usize];
   515|       |
   516|       |        // Most bytes are plain host or userinfo characters.
-  517|  1.56k|        if ch == PLAIN {
-  518|    422|            i += 1;
-  519|    422|            continue;
-  520|  1.14k|        }
+  517|  1.57k|        if ch == PLAIN {
+  518|    419|            i += 1;
+  519|    419|            continue;
+  520|  1.15k|        }
   521|       |
-  522|  1.14k|        if ch == b'/' || ch == b'?' || ch == b'#' {
-  523|    291|            end = i;
-  524|    291|            break;
-  525|    852|        }
+  522|  1.15k|        if ch == b'/' || ch == b'?' || ch == b'#' {
+  523|    288|            end = i;
+  524|    288|            break;
+  525|    868|        }
   526|       |
-  527|    852|        if ch == 0 {
-  528|    400|            if b == b'%' {
-  529|    195|                // Per https://tools.ietf.org/html/rfc3986#section-3.2.1 and
-  530|    195|                // https://url.spec.whatwg.org/#authority-state
-  531|    195|                // the userinfo can have a percent-encoded username and password,
-  532|    195|                // so record that a `%` was found. If this turns out to be
-  533|    195|                // part of the userinfo, this flag will be cleared.
-  534|    195|                // Also per https://tools.ietf.org/html/rfc6874, percent-encoding can
-  535|    195|                // be used to indicate a zone identifier.
-  536|    195|                // If the flag hasn't been cleared at the end, that means this
-  537|    195|                // was part of the hostname (and not part of an IPv6 address), and
-  538|    195|                // will fail with an error.
-  539|    195|                has_percent = true;
-  540|    195|            } else {
-  541|    205|                return Err(AuthorityError::InvalidUriChar);
+  527|    868|        if ch == 0 {
+  528|    420|            if b == b'%' {
+  529|    198|                // Per https://tools.ietf.org/html/rfc3986#section-3.2.1 and
+  530|    198|                // https://url.spec.whatwg.org/#authority-state
+  531|    198|                // the userinfo can have a percent-encoded username and password,
+  532|    198|                // so record that a `%` was found. If this turns out to be
+  533|    198|                // part of the userinfo, this flag will be cleared.
+  534|    198|                // Also per https://tools.ietf.org/html/rfc6874, percent-encoding can
+  535|    198|                // be used to indicate a zone identifier.
+  536|    198|                // If the flag hasn't been cleared at the end, that means this
+  537|    198|                // was part of the hostname (and not part of an IPv6 address), and
+  538|    198|                // will fail with an error.
+  539|    198|                has_percent = true;
+  540|    198|            } else {
+  541|    222|                return Err(AuthorityError::InvalidUriChar);
   542|       |            }
-  543|    452|        } else if ch == b':' {
-  544|    224|            if colon_cnt >= MAX_COLONS {
+  543|    448|        } else if ch == b':' {
+  544|    218|            if colon_cnt >= MAX_COLONS {
   545|      1|                return Err(AuthorityError::TooManyColons);
-  546|    223|            }
-  547|    223|            colon_cnt += 1;
-  548|    228|        } else if ch == b'[' {
+  546|    217|            }
+  547|    217|            colon_cnt += 1;
+  548|    230|        } else if ch == b'[' {
   549|      6|            if has_percent || start_bracket {
   550|       |                // Something other than the userinfo has a `%`, so reject it.
   551|      2|                return Err(AuthorityError::InvalidBracketUsage);
   552|      4|            }
   553|      4|            start_bracket = true;
-  554|    222|        } else if ch == b']' {
-  555|      6|            if !start_bracket || end_bracket {
-  556|      4|                return Err(AuthorityError::InvalidBracketUsage);
+  554|    224|        } else if ch == b']' {
+  555|      7|            if !start_bracket || end_bracket {
+  556|      5|                return Err(AuthorityError::InvalidBracketUsage);
   557|      2|            }
   558|      2|            end_bracket = true;
   559|       |
   560|       |            // Those were part of an IPv6 hostname, so forget them...
   561|      2|            colon_cnt = 0;
   562|      2|            has_percent = false;
-  563|    216|        } else if ch == b'@' {
-  564|    216|            at_sign_pos = i;
-  565|    216|
-  566|    216|            // Those weren't a port colon, but part of the
-  567|    216|            // userinfo, so it needs to be forgotten.
-  568|    216|            colon_cnt = 0;
-  569|    216|            has_percent = false;
-  570|    216|        }
+  563|    217|        } else if ch == b'@' {
+  564|    217|            at_sign_pos = i;
+  565|    217|
+  566|    217|            // Those weren't a port colon, but part of the
+  567|    217|            // userinfo, so it needs to be forgotten.
+  568|    217|            colon_cnt = 0;
+  569|    217|            has_percent = false;
+  570|    217|        }
   571|       |
-  572|    640|        i += 1;
+  572|    638|        i += 1;
   573|       |    }
   574|       |
-  575|    291|    if start_bracket != end_bracket {
+  575|    288|    if start_bracket != end_bracket {
   576|      1|        return Err(AuthorityError::MismatchedBrackets);
-  577|    290|    }
+  577|    287|    }
   578|       |
-  579|    290|    if colon_cnt > 1 {
+  579|    287|    if colon_cnt > 1 {
   580|       |        // Things like 'localhost:8080:3030' are rejected.
-  581|      7|        return Err(AuthorityError::InvalidAuthority);
-  582|    283|    }
+  581|      6|        return Err(AuthorityError::InvalidAuthority);
+  582|    281|    }
   583|       |
-  584|    283|    if end > 0 && at_sign_pos == end - 1 {
+  584|    281|    if end > 0 && at_sign_pos == end - 1 {
   585|       |        // If there's nothing after an `@`, this is bonkers.
   586|      8|        return Err(AuthorityError::EmptyAfterAt);
-  587|    275|    }
+  587|    273|    }
   588|       |
-  589|    275|    if has_percent {
+  589|    273|    if has_percent {
   590|       |        // Something after the userinfo has a `%`, so reject it.
-  591|      8|        return Err(AuthorityError::InvalidPercent);
-  592|    267|    }
+  591|      9|        return Err(AuthorityError::InvalidPercent);
+  592|    264|    }
   593|       |
-  594|    267|    Ok(end)
-  595|    503|}
+  594|    264|    Ok(end)
+  595|    518|}
 
 _RNvXs2_NtCs2Nfugf6KUEZ_4http3uriNtB5_3UriINtNtCs6SNw0SRvItZ_4core7convert7TryFromNtNtCshDtJu3Ru83O_5alloc6string6StringE8try_fromCscMJgsM7Ilbw_4verd:
-  740|    503|    fn try_from(t: String) -> Result<Self, Self::Error> {
-  741|    503|        Uri::from_shared(Bytes::from(t))
-  742|    503|    }
+  740|    518|    fn try_from(t: String) -> Result<Self, Self::Error> {
+  741|    518|        Uri::from_shared(Bytes::from(t))
+  742|    518|    }
 _RNvMNtCs2Nfugf6KUEZ_4http3uriNtB2_3Uri11from_shared:
-  293|    503|    fn from_shared(s: Bytes) -> Result<Uri, InvalidUri> {
+  293|    518|    fn from_shared(s: Bytes) -> Result<Uri, InvalidUri> {
   294|       |        use self::ErrorKind::*;
   295|       |
-  296|    503|        if s.len() > MAX_LEN {
+  296|    518|        if s.len() > MAX_LEN {
   297|      0|            return Err(TooLong.into());
-  298|    503|        }
+  298|    518|        }
   299|       |
-  300|    503|        match s.len() {
+  300|    518|        match s.len() {
   301|       |            0 => {
   302|      0|                return Err(Empty.into());
   303|       |            }
@@ -952,27 +952,27 @@ _RNvMNtCs2Nfugf6KUEZ_4http3uriNtB2_3Uri11from_shared:
   326|      0|                    });
   327|       |                }
   328|       |            },
-  329|    503|            _ => {}
+  329|    518|            _ => {}
   330|       |        }
   331|       |
-  332|    503|        if s[0] == b'/' {
+  332|    518|        if s[0] == b'/' {
   333|       |            return Ok(Uri {
   334|      0|                scheme: Scheme::empty(),
   335|      0|                authority: Authority::empty(),
   336|      0|                path_and_query: PathAndQuery::from_shared(s)?,
   337|       |            });
-  338|    503|        }
+  338|    518|        }
   339|       |
-  340|    503|        parse_full(s)
-  341|    503|    }
+  340|    518|        parse_full(s)
+  341|    518|    }
 _RNvNtCs2Nfugf6KUEZ_4http3uri10parse_full:
-  823|    503|fn parse_full(mut s: Bytes) -> Result<Uri, InvalidUri> {
+  823|    518|fn parse_full(mut s: Bytes) -> Result<Uri, InvalidUri> {
   824|       |    // Parse the scheme
-  825|    503|    let scheme = match Scheme2::parse(&s[..])? {
+  825|    518|    let scheme = match Scheme2::parse(&s[..])? {
   826|      0|        Scheme2::None => Scheme2::None,
-  827|    503|        Scheme2::Standard(p) => {
-  828|    503|            s.advance(p.len() + 3);
-  829|    503|            Scheme2::Standard(p)
+  827|    518|        Scheme2::Standard(p) => {
+  828|    518|            s.advance(p.len() + 3);
+  829|    518|            Scheme2::Standard(p)
   830|       |        }
   831|      0|        Scheme2::Other(n) => {
   832|       |            // Grab the protocol
@@ -990,9 +990,9 @@ _RNvNtCs2Nfugf6KUEZ_4http3uri10parse_full:
   844|       |
   845|       |    // Find the end of the authority. The scheme will already have been
   846|       |    // extracted.
-  847|    503|    let authority_end = Authority::parse(&s[..])?;
+  847|    518|    let authority_end = Authority::parse(&s[..])?;
   848|       |
-  849|    267|    if scheme.is_none() {
+  849|    264|    if scheme.is_none() {
   850|      0|        if authority_end != s.len() {
   851|      0|            return Err(ErrorKind::InvalidFormat.into());
   852|      0|        }
@@ -1006,100 +1006,100 @@ _RNvNtCs2Nfugf6KUEZ_4http3uri10parse_full:
   860|      0|            authority,
   861|      0|            path_and_query: PathAndQuery::empty(),
   862|      0|        });
-  863|    267|    }
+  863|    264|    }
   864|       |
   865|       |    // Authority is required when absolute
-  866|    267|    if authority_end == 0 {
-  867|    140|        return Err(ErrorKind::InvalidFormat.into());
-  868|    127|    }
+  866|    264|    if authority_end == 0 {
+  867|    139|        return Err(ErrorKind::InvalidFormat.into());
+  868|    125|    }
   869|       |
-  870|    127|    let authority = s.split_to(authority_end);
-  871|    127|    let authority = Authority {
-  872|    127|        data: unsafe { ByteStr::from_utf8_unchecked(authority) },
-  873|    127|    };
+  870|    125|    let authority = s.split_to(authority_end);
+  871|    125|    let authority = Authority {
+  872|    125|        data: unsafe { ByteStr::from_utf8_unchecked(authority) },
+  873|    125|    };
   874|       |
   875|       |    // When absolute, path is coered to / if empty.
-  876|    127|    let path_and_query = if s.is_empty() {
+  876|    125|    let path_and_query = if s.is_empty() {
   877|      0|        PathAndQuery::slash()
   878|       |    } else {
-  879|    127|        PathAndQuery::from_shared(s)?
+  879|    125|        PathAndQuery::from_shared(s)?
   880|       |    };
   881|       |
-  882|    116|    Ok(Uri {
-  883|    116|        scheme: scheme.into(),
-  884|    116|        authority,
-  885|    116|        path_and_query,
-  886|    116|    })
-  887|    503|}
+  882|    113|    Ok(Uri {
+  883|    113|        scheme: scheme.into(),
+  884|    113|        authority,
+  885|    113|        path_and_query,
+  886|    113|    })
+  887|    518|}
 _RNvXsg_NtCs2Nfugf6KUEZ_4http3uriNtB5_3UriNtNtCs6SNw0SRvItZ_4core7default7Default7defaultB7_:
- 1022|    503|    fn default() -> Uri {
- 1023|    503|        Uri {
- 1024|    503|            scheme: Scheme::empty(),
- 1025|    503|            authority: Authority::empty(),
- 1026|    503|            path_and_query: PathAndQuery::slash(),
- 1027|    503|        }
- 1028|    503|    }
+ 1022|    518|    fn default() -> Uri {
+ 1023|    518|        Uri {
+ 1024|    518|            scheme: Scheme::empty(),
+ 1025|    518|            authority: Authority::empty(),
+ 1026|    518|            path_and_query: PathAndQuery::slash(),
+ 1027|    518|        }
+ 1028|    518|    }
 _RNvXsj_NtCs2Nfugf6KUEZ_4http3uriNtB5_10InvalidUriINtNtCs6SNw0SRvItZ_4core7convert4FromNtB5_9ErrorKindE4from:
- 1064|    387|    fn from(src: ErrorKind) -> InvalidUri {
- 1065|    387|        InvalidUri(src)
- 1066|    387|    }
+ 1064|    405|    fn from(src: ErrorKind) -> InvalidUri {
+ 1065|    405|        InvalidUri(src)
+ 1066|    405|    }
 
 _RNvMNtNtCs2Nfugf6KUEZ_4http3uri4pathNtB2_12PathAndQuery11from_shared:
-   21|    127|    pub(super) fn from_shared(mut src: Bytes) -> Result<Self, InvalidUri> {
+   21|    125|    pub(super) fn from_shared(mut src: Bytes) -> Result<Self, InvalidUri> {
    22|       |        let Scanned {
-   23|    116|            query,
-   24|    116|            fragment,
-   25|    116|            is_maybe_not_utf8,
-   26|    127|        } = scan_path_and_query(&src)?;
+   23|    113|            query,
+   24|    113|            fragment,
+   25|    113|            is_maybe_not_utf8,
+   26|    125|        } = scan_path_and_query(&src)?;
    27|       |
-   28|    116|        if let Some(i) = fragment {
+   28|    113|        if let Some(i) = fragment {
    29|      7|            src.truncate(i as usize);
-   30|    109|        }
+   30|    106|        }
    31|       |
-   32|    116|        let data = if is_maybe_not_utf8 {
-   33|     40|            ByteStr::from_utf8(src).map_err(|_| ErrorKind::InvalidUriChar)?
+   32|    113|        let data = if is_maybe_not_utf8 {
+   33|     38|            ByteStr::from_utf8(src).map_err(|_| ErrorKind::InvalidUriChar)?
    34|       |        } else {
-   35|     76|            unsafe { ByteStr::from_utf8_unchecked(src) }
+   35|     75|            unsafe { ByteStr::from_utf8_unchecked(src) }
    36|       |        };
    37|       |
-   38|    116|        Ok(PathAndQuery { data, query })
-   39|    127|    }
+   38|    113|        Ok(PathAndQuery { data, query })
+   39|    125|    }
 _RNvMNtNtCs2Nfugf6KUEZ_4http3uri4pathNtB2_12PathAndQuery5slash:
-   97|    503|    pub(super) fn slash() -> Self {
-   98|    503|        PathAndQuery {
-   99|    503|            data: ByteStr::from_static("/"),
-  100|    503|            query: NONE,
-  101|    503|        }
-  102|    503|    }
+   97|    518|    pub(super) fn slash() -> Self {
+   98|    518|        PathAndQuery {
+   99|    518|            data: ByteStr::from_static("/"),
+  100|    518|            query: NONE,
+  101|    518|        }
+  102|    518|    }
 _RNvNtNtCs2Nfugf6KUEZ_4http3uri4path19scan_path_and_query:
-  467|    127|const fn scan_path_and_query(bytes: &[u8]) -> Result<Scanned, ErrorKind> {
-  468|    127|    let mut i = 0;
-  469|    127|    let mut query = NONE;
-  470|    127|    let mut fragment = None;
+  467|    125|const fn scan_path_and_query(bytes: &[u8]) -> Result<Scanned, ErrorKind> {
+  468|    125|    let mut i = 0;
+  469|    125|    let mut query = NONE;
+  470|    125|    let mut fragment = None;
   471|       |
-  472|    127|    let mut is_maybe_not_utf8 = false;
+  472|    125|    let mut is_maybe_not_utf8 = false;
   473|       |
-  474|    127|    if bytes.is_empty() {
+  474|    125|    if bytes.is_empty() {
   475|      0|        return Err(ErrorKind::Empty);
-  476|    127|    }
+  476|    125|    }
   477|       |
-  478|    127|    if bytes.len() > MAX_LEN {
+  478|    125|    if bytes.len() > MAX_LEN {
   479|      0|        return Err(ErrorKind::TooLong);
-  480|    127|    }
+  480|    125|    }
   481|       |
-  482|    127|    if bytes.len() == 1 && bytes[0] == b'*' {
+  482|    125|    if bytes.len() == 1 && bytes[0] == b'*' {
   483|      0|        return Ok(Scanned {
   484|      0|            query,
   485|      0|            fragment,
   486|      0|            is_maybe_not_utf8: false,
   487|      0|        });
-  488|    127|    }
+  488|    125|    }
   489|       |
-  490|    127|    if !matches!(bytes[0], b'/' | b'?' | b'#') {
+  490|    125|    if !matches!(bytes[0], b'/' | b'?' | b'#') {
   491|      0|        return Err(ErrorKind::PathDoesNotStartWithSlash);
-  492|    127|    }
+  492|    125|    }
   493|       |
-  494|  1.96k|    while i < bytes.len() {
+  494|  1.95k|    while i < bytes.len() {
   495|  1.87k|        match PATH_MAP[bytes[i] as usize] {
   496|  1.28k|            CLASS_VALID => {}
   497|       |            CLASS_QUERY => {
@@ -1112,56 +1112,56 @@ _RNvNtNtCs2Nfugf6KUEZ_4http3uri4path19scan_path_and_query:
   504|      5|                fragment = Some(i as u16);
   505|      5|                break;
   506|       |            }
-  507|    551|            CLASS_HIGH => {
-  508|    551|                is_maybe_not_utf8 = true;
-  509|    551|            }
+  507|    548|            CLASS_HIGH => {
+  508|    548|                is_maybe_not_utf8 = true;
+  509|    548|            }
   510|      2|            _ => return Err(ErrorKind::InvalidUriChar),
   511|       |        }
   512|  1.83k|        i += 1;
   513|       |    }
   514|       |
   515|       |    // query ...
-  516|    125|    if query != NONE {
-  517|  2.04k|        while i < bytes.len() {
-  518|  2.02k|            match QUERY_MAP[bytes[i] as usize] {
-  519|    928|                CLASS_VALID => {}
-  520|  1.08k|                CLASS_HIGH => {
-  521|  1.08k|                    is_maybe_not_utf8 = true;
-  522|  1.08k|                }
+  516|    123|    if query != NONE {
+  517|  2.23k|        while i < bytes.len() {
+  518|  2.21k|            match QUERY_MAP[bytes[i] as usize] {
+  519|  1.03k|                CLASS_VALID => {}
+  520|  1.16k|                CLASS_HIGH => {
+  521|  1.16k|                    is_maybe_not_utf8 = true;
+  522|  1.16k|                }
   523|       |                CLASS_FRAGMENT => {
   524|      2|                    fragment = Some(i as u16);
   525|      2|                    break;
   526|       |                }
-  527|      9|                _ => return Err(ErrorKind::InvalidUriChar),
+  527|     10|                _ => return Err(ErrorKind::InvalidUriChar),
   528|       |            }
-  529|  2.00k|            i += 1;
+  529|  2.20k|            i += 1;
   530|       |        }
-  531|     94|    }
+  531|     92|    }
   532|       |
-  533|    116|    Ok(Scanned {
-  534|    116|        query,
-  535|    116|        fragment,
-  536|    116|        is_maybe_not_utf8,
-  537|    116|    })
-  538|    127|}
+  533|    113|    Ok(Scanned {
+  534|    113|        query,
+  535|    113|        fragment,
+  536|    113|        is_maybe_not_utf8,
+  537|    113|    })
+  538|    125|}
 
 _RNvMNtNtCs2Nfugf6KUEZ_4http3uri6schemeNtB2_6Scheme5empty:
-   41|    503|    pub(super) fn empty() -> Self {
-   42|    503|        Scheme {
-   43|    503|            inner: Scheme2::None,
-   44|    503|        }
-   45|    503|    }
+   41|    518|    pub(super) fn empty() -> Self {
+   42|    518|        Scheme {
+   43|    518|            inner: Scheme2::None,
+   44|    518|        }
+   45|    518|    }
 _RNvMsa_NtNtCs2Nfugf6KUEZ_4http3uri6schemeNtB5_7Scheme27is_noneB9_:
-  187|    267|    pub(super) fn is_none(&self) -> bool {
-  188|    267|        matches!(*self, Scheme2::None)
-  189|    267|    }
+  187|    264|    pub(super) fn is_none(&self) -> bool {
+  188|    264|        matches!(*self, Scheme2::None)
+  189|    264|    }
 _RNvMsb_NtNtCs2Nfugf6KUEZ_4http3uri6schemeINtB5_7Scheme2jE5parse:
-  266|    503|    pub(super) fn parse(s: &[u8]) -> Result<Scheme2<usize>, InvalidUri> {
-  267|    503|        if s.len() >= 7 {
+  266|    518|    pub(super) fn parse(s: &[u8]) -> Result<Scheme2<usize>, InvalidUri> {
+  267|    518|        if s.len() >= 7 {
   268|       |            // Check for HTTP
-  269|    503|            if s[..7].eq_ignore_ascii_case(b"http://") {
+  269|    518|            if s[..7].eq_ignore_ascii_case(b"http://") {
   270|       |                // Prefix will be striped
-  271|    503|                return Ok(Protocol::Http.into());
+  271|    518|                return Ok(Protocol::Http.into());
   272|      0|            }
   273|      0|        }
   274|       |
@@ -1203,27 +1203,27 @@ _RNvMsb_NtNtCs2Nfugf6KUEZ_4http3uri6schemeINtB5_7Scheme2jE5parse:
   310|      0|        }
   311|       |
   312|      0|        Ok(Scheme2::None)
-  313|    503|    }
+  313|    518|    }
 _RNvMsc_NtNtCs2Nfugf6KUEZ_4http3uri6schemeNtB5_8Protocol3len:
-  317|    503|    pub(super) fn len(&self) -> usize {
-  318|    503|        match *self {
-  319|    503|            Protocol::Http => 4,
+  317|    518|    pub(super) fn len(&self) -> usize {
+  318|    518|        match *self {
+  319|    518|            Protocol::Http => 4,
   320|      0|            Protocol::Https => 5,
   321|       |        }
-  322|    503|    }
+  322|    518|    }
 _RNvXsd_NtNtCs2Nfugf6KUEZ_4http3uri6schemeINtB5_7Scheme2jEINtNtCs6SNw0SRvItZ_4core7convert4FromNtB5_8ProtocolE4fromB9_:
-  326|    503|    fn from(src: Protocol) -> Self {
-  327|    503|        Scheme2::Standard(src)
-  328|    503|    }
+  326|    518|    fn from(src: Protocol) -> Self {
+  327|    518|        Scheme2::Standard(src)
+  328|    518|    }
 _RNvXse_NtNtCs2Nfugf6KUEZ_4http3uri6schemeNtB5_6SchemeINtNtCs6SNw0SRvItZ_4core7convert4FromNtB5_7Scheme2E4from:
-  333|    116|    fn from(src: Scheme2) -> Self {
-  334|    116|        Scheme { inner: src }
-  335|    116|    }
+  333|    113|    fn from(src: Scheme2) -> Self {
+  334|    113|        Scheme { inner: src }
+  335|    113|    }
 
 _RNvXs_NtCs2Nfugf6KUEZ_4http7versionNtB4_7VersionNtNtCs6SNw0SRvItZ_4core7default7Default7defaultB6_:
-   57|    503|    fn default() -> Version {
-   58|    503|        Version::HTTP_11
-   59|    503|    }
+   57|    518|    fn default() -> Version {
+   58|    518|        Version::HTTP_11
+   59|    518|    }
 
 LLVMFuzzerInitialize:
   252|      2|            pub extern "C" fn LLVMFuzzerInitialize(_argc: *const isize, _argv: *const *const *const u8) -> isize {
@@ -1234,49 +1234,49 @@ LLVMFuzzerInitialize:
   257|      2|                0
   258|      2|            }
 _RNvNvCsaohvo3Kt4K_11route_match1__19___libfuzzer_sys_run:
-  293|    560|            fn __libfuzzer_sys_run($bytes: &[u8]) -> $rty {
+  293|    573|            fn __libfuzzer_sys_run($bytes: &[u8]) -> $rty {
   294|       |                $body
-  295|    560|            }
+  295|    573|            }
 rust_fuzzer_test_input:
-  261|    560|            pub extern "C" fn rust_fuzzer_test_input(bytes: &[u8]) -> i32 {
+  261|    573|            pub extern "C" fn rust_fuzzer_test_input(bytes: &[u8]) -> i32 {
   262|       |                // When `RUST_LIBFUZZER_DEBUG_PATH` is set, write the debug
   263|       |                // formatting of the input to that file. This is only intended for
   264|       |                // `cargo fuzz`'s use!
   265|       |
   266|       |                // `RUST_LIBFUZZER_DEBUG_PATH` is set in initialization.
-  267|    560|                if let Some(path) = $crate::rust_libfuzzer_debug_path() {
+  267|    573|                if let Some(path) = $crate::rust_libfuzzer_debug_path() {
   268|       |                    use std::io::Write;
   269|      0|                    let mut file = std::fs::File::create(path)
   270|      0|                        .expect("failed to create `RUST_LIBFUZZER_DEBUG_PATH` file");
   271|      0|                    writeln!(&mut file, "{:?}", bytes)
   272|      0|                        .expect("failed to write to `RUST_LIBFUZZER_DEBUG_PATH` file");
   273|      0|                    return 0;
-  274|    560|                }
+  274|    573|                }
   275|       |
-  276|    560|                let result = ::libfuzzer_sys::Corpus::from(__libfuzzer_sys_run(bytes));
-  277|    560|                result.to_libfuzzer_code()
-  278|    560|            }
+  276|    573|                let result = ::libfuzzer_sys::Corpus::from(__libfuzzer_sys_run(bytes));
+  277|    573|                result.to_libfuzzer_code()
+  278|    573|            }
 LLVMFuzzerTestOneInput:
-   59|    560|pub unsafe fn test_input_wrap(data: *const u8, size: usize) -> i32 {
-   60|    560|    let test_input = ::std::panic::catch_unwind(|| {
+   59|    573|pub unsafe fn test_input_wrap(data: *const u8, size: usize) -> i32 {
+   60|    573|    let test_input = ::std::panic::catch_unwind(|| {
    61|       |        let data_slice = ::std::slice::from_raw_parts(data, size);
    62|       |        rust_fuzzer_test_input(data_slice)
    63|       |    });
    64|       |
-   65|    560|    match test_input {
-   66|    560|        Ok(i) => i,
+   65|    573|    match test_input {
+   66|    573|        Ok(i) => i,
    67|       |        Err(_) => {
    68|       |            // hopefully the custom panic hook will be called before and abort the
    69|       |            // process before the stack frames are unwinded.
    70|      0|            ::std::process::abort();
    71|       |        }
    72|       |    }
-   73|    560|}
+   73|    573|}
 _RNCNvCsg9b96z6GT7D_13libfuzzer_sys15test_input_wrap0B3_:
-   60|    560|    let test_input = ::std::panic::catch_unwind(|| {
-   61|    560|        let data_slice = ::std::slice::from_raw_parts(data, size);
-   62|    560|        rust_fuzzer_test_input(data_slice)
-   63|    560|    });
+   60|    573|    let test_input = ::std::panic::catch_unwind(|| {
+   61|    573|        let data_slice = ::std::slice::from_raw_parts(data, size);
+   62|    573|        rust_fuzzer_test_input(data_slice)
+   63|    573|    });
 _RNCNvCsg9b96z6GT7D_13libfuzzer_sys25rust_libfuzzer_debug_path0B3_:
    78|      1|    RUST_LIBFUZZER_DEBUG_PATH.get_or_init(|| std::env::var("RUST_LIBFUZZER_DEBUG_PATH").ok())
 _RNvCsg9b96z6GT7D_13libfuzzer_sys10initialize:
@@ -1297,21 +1297,21 @@ _RNvCsg9b96z6GT7D_13libfuzzer_sys10initialize:
    96|      2|    0
    97|      2|}
 _RNvCsg9b96z6GT7D_13libfuzzer_sys25rust_libfuzzer_debug_path:
-   76|    560|pub fn rust_libfuzzer_debug_path() -> &'static Option<String> {
+   76|    573|pub fn rust_libfuzzer_debug_path() -> &'static Option<String> {
    77|       |    static RUST_LIBFUZZER_DEBUG_PATH: OnceLock<Option<String>> = OnceLock::new();
-   78|    560|    RUST_LIBFUZZER_DEBUG_PATH.get_or_init(|| std::env::var("RUST_LIBFUZZER_DEBUG_PATH").ok())
-   79|    560|}
+   78|    573|    RUST_LIBFUZZER_DEBUG_PATH.get_or_init(|| std::env::var("RUST_LIBFUZZER_DEBUG_PATH").ok())
+   79|    573|}
 _RNvMs_Csg9b96z6GT7D_13libfuzzer_sysNtB4_6Corpus17to_libfuzzer_code:
-   40|    560|    pub fn to_libfuzzer_code(self) -> i32 {
-   41|    560|        match self {
-   42|    560|            Corpus::Keep => 0,
+   40|    573|    pub fn to_libfuzzer_code(self) -> i32 {
+   41|    573|        match self {
+   42|    573|            Corpus::Keep => 0,
    43|      0|            Corpus::Reject => -1,
    44|       |        }
-   45|    560|    }
+   45|    573|    }
 _RNvXCsg9b96z6GT7D_13libfuzzer_sysNtB2_6CorpusINtNtCs6SNw0SRvItZ_4core7convert4FromuE4from:
-   30|    560|    fn from(_: ()) -> Self {
-   31|    560|        Self::Keep
-   32|    560|    }
+   30|    573|    fn from(_: ()) -> Self {
+   31|    573|        Self::Keep
+   32|    573|    }
 
 _RNvMs0_NtCs7gjuif5iNxg_8lock_api6rwlockINtB5_6RwLockNtNtCs8IQP2jvxLaW_7dashmap4lock9RawRwLockINtNtNtCs6F2Yg2UrVEZ_9hashbrown3raw5inner8RawTableTTjtEINtNtBS_4util11SharedValueNtNtCslswT9HzdPzn_7metrics7handles7CounterEEEE3newCscMJgsM7Ilbw_4verd:
   370|     48|    pub const fn new(val: T) -> RwLock<R, T> {
@@ -1397,16 +1397,16 @@ _RNvXs2_NtCsjycIenH2IN8_7matchit6escapeNtB5_12UnescapedRefNtNtNtCs6SNw0SRvItZ_4c
   173|     40|        &self.inner
   174|     40|    }
 _RNvXs_NtCsjycIenH2IN8_7matchit6escapeNtB4_14UnescapedRouteNtNtNtCs6SNw0SRvItZ_4core3ops5deref5Deref5deref:
-   97|    321|    fn deref(&self) -> &Self::Target {
-   98|    321|        &self.inner
-   99|    321|    }
+   97|    315|    fn deref(&self) -> &Self::Target {
+   98|    315|        &self.inner
+   99|    315|    }
 
 _RNvMs1_NtCsjycIenH2IN8_7matchit6paramsNtB5_6Params3newCscMJgsM7Ilbw_4verd:
-   83|    116|    pub fn new() -> Self {
-   84|    116|        Self {
-   85|    116|            kind: ParamsKind::Small([Param::EMPTY; SMALL], 0),
-   86|    116|        }
-   87|    116|    }
+   83|    113|    pub fn new() -> Self {
+   84|    113|        Self {
+   85|    113|            kind: ParamsKind::Small([Param::EMPTY; SMALL], 0),
+   86|    113|        }
+   87|    113|    }
 _RNvMs1_NtCsjycIenH2IN8_7matchit6paramsNtB5_6Params4pushCscMJgsM7Ilbw_4verd:
   137|      3|    pub(crate) fn push(&mut self, key: &'k [u8], value: &'v [u8]) {
   138|       |        #[cold]
@@ -1459,16 +1459,16 @@ _RINvMs_NtCsjycIenH2IN8_7matchit6routerINtB5_6RouterINtNtCshDtJu3Ru83O_5alloc3ve
    41|      3|        self.root.insert(route.into(), value)
    42|      3|    }
 _RNvMs_NtCsjycIenH2IN8_7matchit6routerINtB4_6RouterINtNtCshDtJu3Ru83O_5alloc3vec3VecjEE2atCscMJgsM7Ilbw_4verd:
-   60|    116|    pub fn at<'path>(&self, path: &'path str) -> Result<Match<'_, 'path, &T>, MatchError> {
-   61|    116|        match self.root.at(path.as_bytes()) {
+   60|    113|    pub fn at<'path>(&self, path: &'path str) -> Result<Match<'_, 'path, &T>, MatchError> {
+   61|    113|        match self.root.at(path.as_bytes()) {
    62|      4|            Ok((value, params)) => Ok(Match {
    63|      4|                // Safety: We only expose `&mut T` through `&mut self`
    64|      4|                value: unsafe { &*value.get() },
    65|      4|                params,
    66|      4|            }),
-   67|    112|            Err(e) => Err(e),
+   67|    109|            Err(e) => Err(e),
    68|       |        }
-   69|    116|    }
+   69|    113|    }
 _RNvMs_NtCsjycIenH2IN8_7matchit6routerINtB4_6RouterINtNtCshDtJu3Ru83O_5alloc3vec3VecjEE3newCscMJgsM7Ilbw_4verd:
    23|      1|    pub fn new() -> Self {
    24|      1|        Self::default()
@@ -1958,30 +1958,30 @@ _RNvMs1_NtCsjycIenH2IN8_7matchit4treeINtB5_4NodeINtNtCshDtJu3Ru83O_5alloc3vec3Ve
   589|       |        }
   590|      2|    }
 _RNvMs2_NtCsjycIenH2IN8_7matchit4treeINtB5_4NodeINtNtCshDtJu3Ru83O_5alloc3vec3VecjEE2atCscMJgsM7Ilbw_4verd:
-  794|    116|    pub fn at<'node, 'path>(
-  795|    116|        &'node self,
-  796|    116|        mut path: &'path [u8],
-  797|    116|    ) -> Result<(&'node UnsafeCell<T>, Params<'node, 'path>), MatchError> {
-  798|    116|        let mut node = self;
-  799|    116|        let mut backtracking = false;
-  800|    116|        let mut params = Params::new();
-  801|    116|        let mut skipped: Vec<Skipped<'_, '_, T>> = Vec::new();
+  794|    113|    pub fn at<'node, 'path>(
+  795|    113|        &'node self,
+  796|    113|        mut path: &'path [u8],
+  797|    113|    ) -> Result<(&'node UnsafeCell<T>, Params<'node, 'path>), MatchError> {
+  798|    113|        let mut node = self;
+  799|    113|        let mut backtracking = false;
+  800|    113|        let mut params = Params::new();
+  801|    113|        let mut skipped: Vec<Skipped<'_, '_, T>> = Vec::new();
   802|       |
   803|       |        'backtrack: loop {
   804|       |            'walk: loop {
   805|       |                // Reached the end of the
-  806|    123|                if path.len() <= node.prefix.len() {
+  806|    120|                if path.len() <= node.prefix.len() {
   807|       |                    // Check for an exact match.
-  808|     70|                    if *path == *node.prefix {
+  808|     67|                    if *path == *node.prefix {
   809|       |                        // Found the matching value.
-  810|     68|                        if let Some(ref value) = node.value {
+  810|     65|                        if let Some(ref value) = node.value {
   811|       |                            // Remap the keys of any route parameters we accumulated during the search.
   812|      1|                            params.for_each_key_mut(|(i, param)| param.key = &node.remapping[i]);
   813|      1|                            return Ok((value, params));
-  814|     67|                        }
+  814|     64|                        }
   815|      2|                    }
   816|       |
-  817|     69|                    break 'walk;
+  817|     66|                    break 'walk;
   818|     53|                }
   819|       |
   820|       |                // Otherwise, the path is longer than this node's prefix, search deeper.
@@ -2155,7 +2155,7 @@ _RNvMs2_NtCsjycIenH2IN8_7matchit4treeINtB5_4NodeINtNtCshDtJu3Ru83O_5alloc3vec3Ve
   988|       |
   989|       |            // Try backtracking to any matching wildcard nodes that we skipped while
   990|       |            // traversing the tree.
-  991|    112|            while let Some(skipped) = skipped.pop() {
+  991|    109|            while let Some(skipped) = skipped.pop() {
   992|      0|                if skipped.path.ends_with(path) {
   993|       |                    // Found a matching node, restore the search state.
   994|      0|                    path = skipped.path;
@@ -2166,9 +2166,9 @@ _RNvMs2_NtCsjycIenH2IN8_7matchit4treeINtB5_4NodeINtNtCshDtJu3Ru83O_5alloc3vec3Ve
   999|      0|                }
  1000|       |            }
  1001|       |
- 1002|    112|            return Err(MatchError::NotFound);
+ 1002|    109|            return Err(MatchError::NotFound);
  1003|       |        }
- 1004|    116|    }
+ 1004|    113|    }
 _RNvXs4_NtCsjycIenH2IN8_7matchit4treeINtB5_4NodeINtNtCshDtJu3Ru83O_5alloc3vec3VecjEENtNtCs6SNw0SRvItZ_4core7default7Default7defaultCscMJgsM7Ilbw_4verd:
  1191|      3|    fn default() -> Node<T> {
  1192|      3|        Node {
@@ -2516,84 +2516,84 @@ _RNvMs4_NtCshsW5zIHavdn_9once_cell4syncINtB5_8OnceCelljE3getCs8IQP2jvxLaW_7dashm
   980|      3|        }
 
 _RNvCsaQ98foBM0gP_16percent_encoding14percent_decodeCscMJgsM7Ilbw_4verd:
-  240|    560|pub fn percent_decode(input: &[u8]) -> PercentDecode<'_> {
-  241|    560|    PercentDecode {
-  242|    560|        bytes: input.iter(),
-  243|    560|    }
-  244|    560|}
+  240|    573|pub fn percent_decode(input: &[u8]) -> PercentDecode<'_> {
+  241|    573|    PercentDecode {
+  242|    573|        bytes: input.iter(),
+  243|    573|    }
+  244|    573|}
 _RNvCsaQ98foBM0gP_16percent_encoding18percent_decode_strCscMJgsM7Ilbw_4verd:
-  217|    560|pub fn percent_decode_str(input: &str) -> PercentDecode<'_> {
-  218|    560|    percent_decode(input.as_bytes())
-  219|    560|}
+  217|    573|pub fn percent_decode_str(input: &str) -> PercentDecode<'_> {
+  218|    573|    percent_decode(input.as_bytes())
+  219|    573|}
 _RNCNvMs3_CsaQ98foBM0gP_16percent_encodingNtB7_13PercentDecode6if_any0B7_:
-  294|  31.9k|        while bytes_iter.any(|&b| b == b'%') {
+  294|  28.7k|        while bytes_iter.any(|&b| b == b'%') {
 _RNCNvXs1_CsaQ98foBM0gP_16percent_encodingNtB7_13PercentDecodeNtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4next0B7_:
-  264|  2.07k|        self.bytes.next().map(|&byte| {
-  265|  2.07k|            if byte == b'%' {
-  266|  1.25k|                after_percent_sign(&mut self.bytes).unwrap_or(byte)
+  264|  1.50k|        self.bytes.next().map(|&byte| {
+  265|  1.50k|            if byte == b'%' {
+  266|    869|                after_percent_sign(&mut self.bytes).unwrap_or(byte)
   267|       |            } else {
-  268|    811|                byte
+  268|    640|                byte
   269|       |            }
-  270|  2.07k|        })
+  270|  1.50k|        })
 _RNvCsaQ98foBM0gP_16percent_encoding18after_percent_sign:
-  252|  1.75k|fn after_percent_sign(iter: &mut slice::Iter<'_, u8>) -> Option<u8> {
-  253|  1.75k|    let mut cloned_iter = iter.clone();
-  254|  1.75k|    let h = char::from(*cloned_iter.next()?).to_digit(16)?;
-  255|  1.31k|    let l = char::from(*cloned_iter.next()?).to_digit(16)?;
-  256|    771|    *iter = cloned_iter;
-  257|    771|    Some(h as u8 * 0x10 + l as u8)
-  258|  1.75k|}
+  252|  1.39k|fn after_percent_sign(iter: &mut slice::Iter<'_, u8>) -> Option<u8> {
+  253|  1.39k|    let mut cloned_iter = iter.clone();
+  254|  1.39k|    let h = char::from(*cloned_iter.next()?).to_digit(16)?;
+  255|    923|    let l = char::from(*cloned_iter.next()?).to_digit(16)?;
+  256|    512|    *iter = cloned_iter;
+  257|    512|    Some(h as u8 * 0x10 + l as u8)
+  258|  1.39k|}
 _RNvMs3_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecode11decode_utf8:
-  312|    560|    pub fn decode_utf8(self) -> Result<Cow<'a, str>, str::Utf8Error> {
-  313|    560|        match self.clone().into() {
-  314|    497|            Cow::Borrowed(bytes) => match str::from_utf8(bytes) {
-  315|    497|                Ok(s) => Ok(s.into()),
+  312|    573|    pub fn decode_utf8(self) -> Result<Cow<'a, str>, str::Utf8Error> {
+  313|    573|        match self.clone().into() {
+  314|    513|            Cow::Borrowed(bytes) => match str::from_utf8(bytes) {
+  315|    513|                Ok(s) => Ok(s.into()),
   316|      0|                Err(e) => Err(e),
   317|       |            },
-  318|     63|            Cow::Owned(bytes) => match String::from_utf8(bytes) {
-  319|     46|                Ok(s) => Ok(s.into()),
+  318|     60|            Cow::Owned(bytes) => match String::from_utf8(bytes) {
+  319|     43|                Ok(s) => Ok(s.into()),
   320|     17|                Err(e) => Err(e.utf8_error()),
   321|       |            },
   322|       |        }
-  323|    560|    }
+  323|    573|    }
 _RNvMs3_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecode6if_any:
-  292|    560|    fn if_any(&self) -> Option<Vec<u8>> {
-  293|    560|        let mut bytes_iter = self.bytes.clone();
-  294|    994|        while bytes_iter.any(|&b| b == b'%') {
-  295|    497|            if let Some(decoded_byte) = after_percent_sign(&mut bytes_iter) {
-  296|     63|                let initial_bytes = self.bytes.as_slice();
-  297|     63|                let unchanged_bytes_len = initial_bytes.len() - bytes_iter.len() - 3;
-  298|     63|                let mut decoded = initial_bytes[..unchanged_bytes_len].to_owned();
-  299|     63|                decoded.push(decoded_byte);
-  300|     63|                decoded.extend(PercentDecode { bytes: bytes_iter });
-  301|     63|                return Some(decoded);
-  302|    434|            }
+  292|    573|    fn if_any(&self) -> Option<Vec<u8>> {
+  293|    573|        let mut bytes_iter = self.bytes.clone();
+  294|  1.04k|        while bytes_iter.any(|&b| b == b'%') {
+  295|    528|            if let Some(decoded_byte) = after_percent_sign(&mut bytes_iter) {
+  296|     60|                let initial_bytes = self.bytes.as_slice();
+  297|     60|                let unchanged_bytes_len = initial_bytes.len() - bytes_iter.len() - 3;
+  298|     60|                let mut decoded = initial_bytes[..unchanged_bytes_len].to_owned();
+  299|     60|                decoded.push(decoded_byte);
+  300|     60|                decoded.extend(PercentDecode { bytes: bytes_iter });
+  301|     60|                return Some(decoded);
+  302|    468|            }
   303|       |        }
   304|       |        // Nothing to decode
-  305|    497|        None
-  306|    560|    }
+  305|    513|        None
+  306|    573|    }
 _RNvXs1_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecodeNtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4next:
-  263|  2.13k|    fn next(&mut self) -> Option<u8> {
-  264|  2.13k|        self.bytes.next().map(|&byte| {
+  263|  1.56k|    fn next(&mut self) -> Option<u8> {
+  264|  1.56k|        self.bytes.next().map(|&byte| {
   265|       |            if byte == b'%' {
   266|       |                after_percent_sign(&mut self.bytes).unwrap_or(byte)
   267|       |            } else {
   268|       |                byte
   269|       |            }
   270|       |        })
-  271|  2.13k|    }
+  271|  1.56k|    }
 _RNvXs1_CsaQ98foBM0gP_16percent_encodingNtB5_13PercentDecodeNtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator9size_hint:
-  273|     55|    fn size_hint(&self) -> (usize, Option<usize>) {
-  274|     55|        let bytes = self.bytes.len();
-  275|     55|        ((bytes + 2) / 3, Some(bytes))
-  276|     55|    }
+  273|     48|    fn size_hint(&self) -> (usize, Option<usize>) {
+  274|     48|        let bytes = self.bytes.len();
+  275|     48|        ((bytes + 2) / 3, Some(bytes))
+  276|     48|    }
 _RNvXs2_CsaQ98foBM0gP_16percent_encodingINtNtCshDtJu3Ru83O_5alloc6borrow3CowShEINtNtCs6SNw0SRvItZ_4core7convert4FromNtB5_13PercentDecodeE4from:
-  281|    560|    fn from(iter: PercentDecode<'a>) -> Self {
-  282|    560|        match iter.if_any() {
-  283|     63|            Some(vec) => Cow::Owned(vec),
-  284|    497|            None => Cow::Borrowed(iter.bytes.as_slice()),
+  281|    573|    fn from(iter: PercentDecode<'a>) -> Self {
+  282|    573|        match iter.if_any() {
+  283|     60|            Some(vec) => Cow::Owned(vec),
+  284|    513|            None => Cow::Borrowed(iter.bytes.as_slice()),
   285|       |        }
-  286|    560|    }
+  286|    573|    }
 
 _RINvMs_NtCs5aA9K1ZFczZ_5regex8buildersNtB5_7Builder3newARej1_BS_EB7_:
    60|      1|    fn new<I, S>(patterns: I) -> Builder
@@ -2643,15 +2643,15 @@ _RNvXNtCs5aA9K1ZFczZ_5regex8buildersNtB2_7BuilderNtNtCs6SNw0SRvItZ_4core7default
    56|      1|    }
 
 _RNvMs3_NtNtCs5aA9K1ZFczZ_5regex5regex6stringNtB5_5Regex8is_matchCscMJgsM7Ilbw_4verd:
-  253|    112|    pub fn is_match(&self, haystack: &str) -> bool {
-  254|    112|        self.is_match_at(haystack, 0)
-  255|    112|    }
+  253|    109|    pub fn is_match(&self, haystack: &str) -> bool {
+  254|    109|        self.is_match_at(haystack, 0)
+  255|    109|    }
 _RNvMs4_NtNtCs5aA9K1ZFczZ_5regex5regex6stringNtB5_5Regex11is_match_atCscMJgsM7Ilbw_4verd:
- 1120|    112|    pub fn is_match_at(&self, haystack: &str, start: usize) -> bool {
- 1121|    112|        let input =
- 1122|    112|            Input::new(haystack).earliest(true).span(start..haystack.len());
- 1123|    112|        self.meta.search_half(&input).is_some()
- 1124|    112|    }
+ 1120|    109|    pub fn is_match_at(&self, haystack: &str, start: usize) -> bool {
+ 1121|    109|        let input =
+ 1122|    109|            Input::new(haystack).earliest(true).span(start..haystack.len());
+ 1123|    109|        self.meta.search_half(&input).is_some()
+ 1124|    109|    }
 _RNvMs3_NtNtCs5aA9K1ZFczZ_5regex5regex6stringNtB5_5Regex3new:
   229|      1|    pub fn new(re: &str) -> Result<Regex, Error> {
   230|      1|        RegexBuilder::new(re).build()
@@ -4897,40 +4897,40 @@ _RNvMNtNtCs4BOMxsJvWPf_14regex_automata3dfa5startNtB2_9StartKind14has_unanchored
    68|     46|    }
 
 _RNvMs0_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_5Regex11search_halfCscMJgsM7Ilbw_4verd:
-  978|    112|    pub fn search_half(&self, input: &Input<'_>) -> Option<HalfMatch> {
-  979|    112|        if self.imp.info.captures_disabled()
-  980|    112|            || self.imp.info.is_impossible(input)
+  978|    109|    pub fn search_half(&self, input: &Input<'_>) -> Option<HalfMatch> {
+  979|    109|        if self.imp.info.captures_disabled()
+  980|    109|            || self.imp.info.is_impossible(input)
   981|       |        {
-  982|     73|            return None;
+  982|     70|            return None;
   983|     39|        }
   984|     39|        let mut guard = self.pool.get();
   985|     39|        let result = self.imp.strat.search_half(&mut guard, input);
   986|       |        // See 'Regex::search' for why we put the guard back explicitly.
   987|     39|        PoolGuard::put(guard);
   988|     39|        result
-  989|    112|    }
+  989|    109|    }
 _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo13is_impossible:
- 2098|    112|    fn is_impossible(&self, input: &Input<'_>) -> bool {
+ 2098|    109|    fn is_impossible(&self, input: &Input<'_>) -> bool {
  2099|       |        // The underlying regex is anchored, so if we don't start the search
  2100|       |        // at position 0, a match is impossible, because the anchor can only
  2101|       |        // match at position 0.
- 2102|    112|        if input.start() > 0 && self.is_always_anchored_start() {
+ 2102|    109|        if input.start() > 0 && self.is_always_anchored_start() {
  2103|      0|            return true;
- 2104|    112|        }
+ 2104|    109|        }
  2105|       |        // Same idea, but for the end anchor.
- 2106|    112|        if input.end() < input.haystack().len()
+ 2106|    109|        if input.end() < input.haystack().len()
  2107|      0|            && self.is_always_anchored_end()
  2108|       |        {
  2109|      0|            return true;
- 2110|    112|        }
+ 2110|    109|        }
  2111|       |        // If the haystack is smaller than the minimum length required, then
  2112|       |        // we know there can be no match.
- 2113|    112|        let minlen = match self.props_union().minimum_len() {
+ 2113|    109|        let minlen = match self.props_union().minimum_len() {
  2114|      0|            None => return false,
- 2115|    112|            Some(minlen) => minlen,
+ 2115|    109|            Some(minlen) => minlen,
  2116|       |        };
- 2117|    112|        if input.get_span().len() < minlen {
- 2118|     73|            return true;
+ 2117|    109|        if input.get_span().len() < minlen {
+ 2118|     70|            return true;
  2119|     39|        }
  2120|       |        // Same idea as minimum, but for maximum. This is trickier. We can
  2121|       |        // only apply the maximum when we know the entire span that we're
@@ -4949,7 +4949,7 @@ _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo13is_impossi
  2134|      0|            }
  2135|      0|        }
  2136|      0|        false
- 2137|    112|    }
+ 2137|    109|    }
 _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo17is_anchored_start:
  2051|     39|    pub(crate) fn is_anchored_start(&self, input: &Input<'_>) -> bool {
  2052|     39|        input.get_anchored().is_anchored() || self.is_always_anchored_start()
@@ -5036,13 +5036,13 @@ _RNCNvMsi_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB7_6Config9overwrite0Bb
 _RNCNvXs3_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB7_5RegexNtNtCs6SNw0SRvItZ_4core5clone5Clone5clone0Bb_:
  1985|      1|            let create: CachePoolFn = Box::new(move || strat.create_cache());
 _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo11props_union:
- 2031|    236|    pub(crate) fn props_union(&self) -> &hir::Properties {
- 2032|    236|        &self.0.props_union
- 2033|    236|    }
+ 2031|    233|    pub(crate) fn props_union(&self) -> &hir::Properties {
+ 2032|    233|        &self.0.props_union
+ 2033|    233|    }
 _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo17captures_disabled:
- 2082|    112|    fn captures_disabled(&self) -> bool {
- 2083|    112|        matches!(self.config().get_which_captures(), WhichCaptures::None)
- 2084|    112|    }
+ 2082|    109|    fn captures_disabled(&self) -> bool {
+ 2083|    109|        matches!(self.config().get_which_captures(), WhichCaptures::None)
+ 2084|    109|    }
 _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo3new:
  2010|      1|    pub(super) fn new(config: Config, hirs: &[&Hir]) -> RegexInfo {
  2011|       |        // Collect all of the properties from each of the HIRs, and also
@@ -5057,9 +5057,9 @@ _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo3new:
  2020|      1|        RegexInfo(Arc::new(RegexInfoI { config, props, props_union }))
  2021|      1|    }
 _RNvMs4_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_9RegexInfo6config:
- 2023|    131|    pub(crate) fn config(&self) -> &Config {
- 2024|    131|        &self.0.config
- 2025|    131|    }
+ 2023|    128|    pub(crate) fn config(&self) -> &Config {
+ 2024|    128|        &self.0.config
+ 2025|    128|    }
 _RNvMsi_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_6Config10get_hybrid:
  3308|      2|    pub fn get_hybrid(&self) -> bool {
  3309|       |        #[cfg(feature = "hybrid")]
@@ -5156,9 +5156,9 @@ _RNvMsi_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_6Config18get_nfa_size_
  3223|      1|        self.nfa_size_limit.unwrap_or(Some(10 * (1 << 20)))
  3224|      1|    }
 _RNvMsi_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_6Config18get_which_captures:
- 3215|    113|    pub fn get_which_captures(&self) -> WhichCaptures {
- 3216|    113|        self.which_captures.unwrap_or(WhichCaptures::All)
- 3217|    113|    }
+ 3215|    110|    pub fn get_which_captures(&self) -> WhichCaptures {
+ 3216|    110|        self.which_captures.unwrap_or(WhichCaptures::All)
+ 3217|    110|    }
 _RNvMsi_NtNtCs4BOMxsJvWPf_14regex_automata4meta5regexNtB5_6Config18to_thompson_config:
  3373|      1|    pub(crate) fn to_thompson_config(&self) -> thompson::Config {
  3374|      1|        let mut lookm = LookMatcher::new();
@@ -9559,73 +9559,73 @@ _RNvXsd_NtNtCs4BOMxsJvWPf_14regex_automata4util10primitivesNtB5_14SmallIndexIter
   417|     31|    }
 
 _RINvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB3_5Input3neweECscMJgsM7Ilbw_4verd:
-  112|    112|    pub fn new<H: ?Sized + AsRef<[u8]>>(haystack: &'h H) -> Input<'h> {
+  112|    109|    pub fn new<H: ?Sized + AsRef<[u8]>>(haystack: &'h H) -> Input<'h> {
   113|       |        // Perform only one call to `haystack.as_ref()` to protect from incorrect
   114|       |        // implementations that return different values from multiple calls.
   115|       |        // This is important because there's code that relies on `span` not being
   116|       |        // out of bounds with respect to the stored `haystack`.
-  117|    112|        let haystack = haystack.as_ref();
-  118|    112|        Input {
-  119|    112|            haystack,
-  120|    112|            span: Span { start: 0, end: haystack.len() },
-  121|    112|            anchored: Anchored::No,
-  122|    112|            earliest: false,
-  123|    112|        }
-  124|    112|    }
+  117|    109|        let haystack = haystack.as_ref();
+  118|    109|        Input {
+  119|    109|            haystack,
+  120|    109|            span: Span { start: 0, end: haystack.len() },
+  121|    109|            anchored: Anchored::No,
+  122|    109|            earliest: false,
+  123|    109|        }
+  124|    109|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input12get_anchoredCscMJgsM7Ilbw_4verd:
   703|     39|    pub fn get_anchored(&self) -> Anchored {
   704|     39|        self.anchored
   705|     39|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input12set_earliestCscMJgsM7Ilbw_4verd:
-  578|    112|    pub fn set_earliest(&mut self, yes: bool) {
-  579|    112|        self.earliest = yes;
-  580|    112|    }
+  578|    109|    pub fn set_earliest(&mut self, yes: bool) {
+  579|    109|        self.earliest = yes;
+  580|    109|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input3endCscMJgsM7Ilbw_4verd:
-  640|    112|    pub fn end(&self) -> usize {
-  641|    112|        self.get_span().end
-  642|    112|    }
+  640|    109|    pub fn end(&self) -> usize {
+  641|    109|        self.get_span().end
+  642|    109|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input5startCscMJgsM7Ilbw_4verd:
-  617|    112|    pub fn start(&self) -> usize {
-  618|    112|        self.get_span().start
-  619|    112|    }
+  617|    109|    pub fn start(&self) -> usize {
+  618|    109|        self.get_span().start
+  619|    109|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input8earliestCscMJgsM7Ilbw_4verd:
-  394|    112|    pub fn earliest(mut self, yes: bool) -> Input<'h> {
-  395|    112|        self.set_earliest(yes);
-  396|    112|        self
-  397|    112|    }
+  394|    109|    pub fn earliest(mut self, yes: bool) -> Input<'h> {
+  395|    109|        self.set_earliest(yes);
+  396|    109|        self
+  397|    109|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input8get_spanCscMJgsM7Ilbw_4verd:
-  661|    336|    pub fn get_span(&self) -> Span {
-  662|    336|        self.span
-  663|    336|    }
+  661|    327|    pub fn get_span(&self) -> Span {
+  662|    327|        self.span
+  663|    327|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input8haystackCscMJgsM7Ilbw_4verd:
-  593|    112|    pub fn haystack(&self) -> &'h [u8] {
-  594|    112|        self.haystack
-  595|    112|    }
+  593|    109|    pub fn haystack(&self) -> &'h [u8] {
+  594|    109|        self.haystack
+  595|    109|    }
 _RNvMs1_NtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB5_4Span3lenCscMJgsM7Ilbw_4verd:
-  831|    112|    pub fn len(&self) -> usize {
-  832|    112|        self.end.saturating_sub(self.start)
-  833|    112|    }
+  831|    109|    pub fn len(&self) -> usize {
+  832|    109|        self.end.saturating_sub(self.start)
+  833|    109|    }
 _RNvMsh_NtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB5_8Anchored11is_anchoredCscMJgsM7Ilbw_4verd:
  1549|     39|    pub fn is_anchored(&self) -> bool {
  1550|     39|        matches!(*self, Anchored::Yes | Anchored::Pattern(_))
  1551|     39|    }
 _RINvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB3_5Input4spanINtNtNtCs6SNw0SRvItZ_4core3ops5range5RangejEEB7_:
-  206|    112|    pub fn span<S: Into<Span>>(mut self, span: S) -> Input<'h> {
-  207|    112|        self.set_span(span);
-  208|    112|        self
-  209|    112|    }
+  206|    109|    pub fn span<S: Into<Span>>(mut self, span: S) -> Input<'h> {
+  207|    109|        self.set_span(span);
+  208|    109|        self
+  209|    109|    }
 _RINvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB3_5Input8set_spanINtNtNtCs6SNw0SRvItZ_4core3ops5range5RangejEEB7_:
-  424|    112|    pub fn set_span<S: Into<Span>>(&mut self, span: S) {
-  425|    112|        let span = span.into();
-  426|    112|        assert!(
-  427|    112|            span.end <= self.haystack.len()
-  428|    112|                && span.start <= span.end.wrapping_add(1),
+  424|    109|    pub fn set_span<S: Into<Span>>(&mut self, span: S) {
+  425|    109|        let span = span.into();
+  426|    109|        assert!(
+  427|    109|            span.end <= self.haystack.len()
+  428|    109|                && span.start <= span.end.wrapping_add(1),
   429|      0|            "invalid span {:?} for haystack of length {}",
   430|       |            span,
   431|      0|            self.haystack.len(),
   432|       |        );
-  433|    112|        self.span = span;
-  434|    112|    }
+  433|    109|        self.span = span;
+  434|    109|    }
 _RNvMNtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB2_5Input12get_anchoredB6_:
   703|     78|    pub fn get_anchored(&self) -> Anchored {
   704|     78|        self.anchored
@@ -9667,9 +9667,9 @@ _RNvMsi_NtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB5_9MatchKind25continue_
  1740|      2|        *self == MatchKind::All
  1741|      2|    }
 _RNvXs6_NtNtCs4BOMxsJvWPf_14regex_automata4util6searchNtB5_4SpanINtNtCs6SNw0SRvItZ_4core7convert4FromINtNtNtB14_3ops5range5RangejEE4fromB9_:
-  899|    112|    fn from(range: Range<usize>) -> Span {
-  900|    112|        Span { start: range.start, end: range.end }
-  901|    112|    }
+  899|    109|    fn from(range: Range<usize>) -> Span {
+  900|    109|        Span { start: range.start, end: range.end }
+  901|    109|    }
 
 _RNvXs1_NtNtCs4BOMxsJvWPf_14regex_automata4util10sparse_setNtB5_13SparseSetIterNtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4next:
   236|    566|    fn next(&mut self) -> Option<StateID> {
@@ -11489,9 +11489,9 @@ _RNvMsn_NtCs3PNPaFlbjlv_12regex_syntax3hirNtB5_10Properties11maximum_lenCscMJgsM
  2016|     39|        self.0.maximum_len
  2017|     39|    }
 _RNvMsn_NtCs3PNPaFlbjlv_12regex_syntax3hirNtB5_10Properties11minimum_lenCscMJgsM7Ilbw_4verd:
- 2000|    112|    pub fn minimum_len(&self) -> Option<usize> {
- 2001|    112|        self.0.minimum_len
- 2002|    112|    }
+ 2000|    109|    pub fn minimum_len(&self) -> Option<usize> {
+ 2001|    109|        self.0.minimum_len
+ 2002|    109|    }
 _RNvMsn_NtCs3PNPaFlbjlv_12regex_syntax3hirNtB5_10Properties15look_set_prefixCscMJgsM7Ilbw_4verd:
  2033|     39|    pub fn look_set_prefix(&self) -> LookSet {
  2034|     39|        self.0.look_set_prefix
@@ -18307,9 +18307,9 @@ _RNCNkNvNtNtNtCs4BOMxsJvWPf_14regex_automata4util4pool5inner9THREAD_ID0s_0CscMJg
   102|     39|                    }
 
 _RNvCsaohvo3Kt4K_11route_match5index:
-    5|    503|fn index() -> &'static verd::router::HostIndex {
+    5|    518|fn index() -> &'static verd::router::HostIndex {
     6|       |    static IDX: OnceLock<verd::router::HostIndex> = OnceLock::new();
-    7|    503|    IDX.get_or_init(|| {
+    7|    518|    IDX.get_or_init(|| {
     8|       |        let cfg: verd::config::model::Config = toml::from_str(
     9|       |            r#"
    10|       |[[site]]
@@ -18334,7 +18334,7 @@ _RNvCsaohvo3Kt4K_11route_match5index:
    29|       |        let mw = verd::middleware::Factory::new(&cfg, None, verd::BuildMode::Live).unwrap();
    30|       |        verd::router::build(&cfg, &mw).unwrap()
    31|       |    })
-   32|    503|}
+   32|    518|}
 _RNCNvCsaohvo3Kt4K_11route_match5index0B3_:
     7|      1|    IDX.get_or_init(|| {
     8|      1|        let cfg: verd::config::model::Config = toml::from_str(
@@ -19054,14 +19054,14 @@ _RINvNtNtCscMJgsM7Ilbw_4verd6router9condition13compile_namedNtNtNtCs2Nfugf6KUEZ_
   159|      3|}
 
 _RNvMNtCscMJgsM7Ilbw_4verd6routerNtB2_4Site15match_route_idx:
-   87|    116|    pub fn match_route_idx(
-   88|    116|        &self,
-   89|    116|        parts: &http::request::Parts,
-   90|    116|        normalized_path: &str,
-   91|    116|    ) -> Option<(usize, &Route)> {
-   92|    116|        let mut query = normalized_path.to_string();
-   93|    116|        let mut tried: Vec<usize> = Vec::new();
-   94|    116|        while let Ok(m) = self.patterns.at(&query) {
+   87|    113|    pub fn match_route_idx(
+   88|    113|        &self,
+   89|    113|        parts: &http::request::Parts,
+   90|    113|        normalized_path: &str,
+   91|    113|    ) -> Option<(usize, &Route)> {
+   92|    113|        let mut query = normalized_path.to_string();
+   93|    113|        let mut tried: Vec<usize> = Vec::new();
+   94|    113|        while let Ok(m) = self.patterns.at(&query) {
    95|      4|            if let Some(route) = self.pick_idx(m.value, parts, &mut tried) {
    96|      4|                return Some(route);
    97|      0|            }
@@ -19072,15 +19072,15 @@ _RNvMNtCscMJgsM7Ilbw_4verd6routerNtB2_4Site15match_route_idx:
   102|      0|            query = next;
   103|       |        }
   104|       |        // regex routes: linear scan, only when no path match survived
-  105|    211|        for (re, idxs) in &self.regexes {
-  106|    112|            if re.is_match(normalized_path)
+  105|    205|        for (re, idxs) in &self.regexes {
+  106|    109|            if re.is_match(normalized_path)
   107|     13|                && let Some(route) = self.pick_idx(idxs, parts, &mut tried)
   108|       |            {
   109|     13|                return Some(route);
-  110|     99|            }
+  110|     96|            }
   111|       |        }
-  112|     99|        None
-  113|    116|    }
+  112|     96|        None
+  113|    113|    }
 _RNvMNtCscMJgsM7Ilbw_4verd6routerNtB2_4Site8pick_idx:
   118|     17|    fn pick_idx(
   119|     17|        &self,
@@ -19101,18 +19101,18 @@ _RNvMNtCscMJgsM7Ilbw_4verd6routerNtB2_4Site8pick_idx:
   134|      0|        None
   135|     17|    }
 _RNvMs_NtCscMJgsM7Ilbw_4verd6routerNtB4_9HostIndex10lookup_idx:
-  171|    503|    pub fn lookup_idx(&self, host: &str) -> Option<(usize, &Site)> {
-  172|    503|        let host = normalize_host(host);
-  173|    503|        if let Some(&i) = self.exact.get(&host) {
+  171|    518|    pub fn lookup_idx(&self, host: &str) -> Option<(usize, &Site)> {
+  172|    518|        let host = normalize_host(host);
+  173|    518|        if let Some(&i) = self.exact.get(&host) {
   174|      1|            return Some((i, &self.sites[i]));
-  175|    502|        }
-  176|  1.00k|        for (suffix, i) in &self.wildcards {
-  177|    502|            if host.ends_with(suffix.as_str()) && host.len() > suffix.len() {
+  175|    517|        }
+  176|  1.03k|        for (suffix, i) in &self.wildcards {
+  177|    517|            if host.ends_with(suffix.as_str()) && host.len() > suffix.len() {
   178|      1|                return Some((*i, &self.sites[*i]));
-  179|    501|            }
+  179|    516|            }
   180|       |        }
-  181|    501|        self.default.map(|i| (i, &self.sites[i]))
-  182|    503|    }
+  181|    516|        self.default.map(|i| (i, &self.sites[i]))
+  182|    518|    }
 _RNvNtCscMJgsM7Ilbw_4verd6router12push_pattern:
   360|      3|fn push_pattern(routes: &mut Vec<(String, Vec<usize>)>, pattern: String, ri: usize) {
   361|      3|    if let Some((_, idxs)) = routes.iter_mut().find(|(p, _)| *p == pattern) {
@@ -19137,17 +19137,17 @@ _RNvNtCscMJgsM7Ilbw_4verd6router13build_matcher:
   380|      0|    Err("route has no path matcher — set one of exact, prefix, or regex".into())
   381|      3|}
 _RNvNtCscMJgsM7Ilbw_4verd6router14normalize_host:
-  152|    505|pub(crate) fn normalize_host(raw: &str) -> String {
-  153|    505|    let h = raw.trim().trim_end_matches('.').to_ascii_lowercase();
+  152|    520|pub(crate) fn normalize_host(raw: &str) -> String {
+  153|    520|    let h = raw.trim().trim_end_matches('.').to_ascii_lowercase();
   154|       |    // strip ":port" only when it really is a port (avoid eating IPv6)
-  155|    505|    if let Ok(sa) = h.parse::<std::net::SocketAddr>() {
+  155|    520|    if let Ok(sa) = h.parse::<std::net::SocketAddr>() {
   156|      0|        return sa.ip().to_string();
-  157|    505|    }
-  158|    505|    match h.rsplit_once(':') {
-  159|     48|        Some((host, port)) if port.parse::<u16>().is_ok() => host.to_string(),
-  160|    498|        _ => h,
+  157|    520|    }
+  158|    520|    match h.rsplit_once(':') {
+  159|     43|        Some((host, port)) if port.parse::<u16>().is_ok() => host.to_string(),
+  160|    513|        _ => h,
   161|       |    }
-  162|    505|}
+  162|    520|}
 _RNvNtCscMJgsM7Ilbw_4verd6router5build:
   186|      1|pub fn build(config: &cfg::Config, mw: &middleware::Factory) -> Result<HostIndex, BuildError> {
   187|      1|    let mut exact = HashMap::new();
@@ -19323,42 +19323,42 @@ _RNvNtCscMJgsM7Ilbw_4verd6router5build:
   357|      1|    })
   358|      1|}
 _RNCNvMs_NtCscMJgsM7Ilbw_4verd6routerNtB6_9HostIndex10lookup_idx0B8_:
-  181|    501|        self.default.map(|i| (i, &self.sites[i]))
+  181|    516|        self.default.map(|i| (i, &self.sites[i]))
 _RNCNvNtCscMJgsM7Ilbw_4verd6router12push_pattern0B5_:
   361|      3|    if let Some((_, idxs)) = routes.iter_mut().find(|(p, _)| *p == pattern) {
 _RNCNvNtCscMJgsM7Ilbw_4verd6router5build0B5_:
   197|      1|            .or_else(|| site_cfg.hosts.first().cloned())
 
 _RNCNvNtNtCscMJgsM7Ilbw_4verd6router9normalize14normalize_paths_0B7_:
-   44|  23.0k|    if decoded.chars().any(|c| c.is_control()) {
+   44|  21.8k|    if decoded.chars().any(|c| c.is_control()) {
 _RNvNtNtCscMJgsM7Ilbw_4verd6router9normalize14normalize_path:
-   37|    560|pub fn normalize_path(raw: &str) -> Result<String, NormalizeError> {
-   38|    560|    let decoded = percent_encoding::percent_decode_str(raw)
-   39|    560|        .decode_utf8()
-   40|    560|        .map_err(|_| NormalizeError::Utf8)?;
-   41|    543|    if decoded.contains('\0') {
-   42|      6|        return Err(NormalizeError::Nul);
-   43|    537|    }
-   44|    537|    if decoded.chars().any(|c| c.is_control()) {
-   45|     34|        return Err(NormalizeError::Control);
-   46|    503|    }
-   47|    503|    let had_trailing_slash = decoded.ends_with('/') && decoded.len() > 1;
-   48|    503|    let mut out: Vec<&str> = Vec::new();
-   49|  9.20k|    for segment in decoded.split('/') {
-   50|  9.20k|        match segment {
-   51|  9.20k|            "" | "." => {}
-   52|  7.27k|            ".." => {
-   53|  1.44k|                out.pop();
-   54|  1.44k|            }
-   55|  5.82k|            seg => out.push(seg),
+   37|    573|pub fn normalize_path(raw: &str) -> Result<String, NormalizeError> {
+   38|    573|    let decoded = percent_encoding::percent_decode_str(raw)
+   39|    573|        .decode_utf8()
+   40|    573|        .map_err(|_| NormalizeError::Utf8)?;
+   41|    556|    if decoded.contains('\0') {
+   42|      5|        return Err(NormalizeError::Nul);
+   43|    551|    }
+   44|    551|    if decoded.chars().any(|c| c.is_control()) {
+   45|     33|        return Err(NormalizeError::Control);
+   46|    518|    }
+   47|    518|    let had_trailing_slash = decoded.ends_with('/') && decoded.len() > 1;
+   48|    518|    let mut out: Vec<&str> = Vec::new();
+   49|  9.45k|    for segment in decoded.split('/') {
+   50|  9.45k|        match segment {
+   51|  9.45k|            "" | "." => {}
+   52|  7.52k|            ".." => {
+   53|    932|                out.pop();
+   54|    932|            }
+   55|  6.58k|            seg => out.push(seg),
    56|       |        }
    57|       |    }
-   58|    503|    let mut path = String::with_capacity(decoded.len());
-   59|    503|    path.push('/');
-   60|    503|    path.push_str(&out.join("/"));
-   61|    503|    if had_trailing_slash && !path.ends_with('/') {
+   58|    518|    let mut path = String::with_capacity(decoded.len());
+   59|    518|    path.push('/');
+   60|    518|    path.push_str(&out.join("/"));
+   61|    518|    if had_trailing_slash && !path.ends_with('/') {
    62|      6|        path.push('/');
-   63|    497|    }
-   64|    503|    Ok(path)
-   65|    560|}
+   63|    512|    }
+   64|    518|    Ok(path)
+   65|    573|}
 
