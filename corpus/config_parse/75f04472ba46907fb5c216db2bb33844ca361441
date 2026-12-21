@@ -1,0 +1,3 @@
+acme.directory='PPPPPPPPPPP'
+acme.renew_before='72'
+acme.on_demand=[]
