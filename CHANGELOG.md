@@ -17,6 +17,8 @@ workflow publishes the matching section as the GitHub release notes.
   yanked `1.0.229`, and workflows install Rust with the runner's
   `rustup` instead of a third-party action whose moving refs broke
   workflow audits
+- **Rust 1.101 CI compatibility restored** — current stable Clippy
+  passes, unblocking merge-queue validation
 
 ## [1.9.1] - 2026-12-07
 

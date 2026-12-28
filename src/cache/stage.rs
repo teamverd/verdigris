@@ -93,10 +93,9 @@ pub fn plan(
         .path_and_query()
         .map(|pq| pq.as_str())
         .unwrap_or("/");
-    let target = strip_query.map_or_else(
-        || std::borrow::Cow::Borrowed(target),
-        |name| key::strip_query_param(target, name),
-    );
+    let target = strip_query.map_or(std::borrow::Cow::Borrowed(target), |name| {
+        key::strip_query_param(target, name)
+    });
     let key = key::primary(m, scheme, host, &target, &vary);
     Plan::Use {
         key,
