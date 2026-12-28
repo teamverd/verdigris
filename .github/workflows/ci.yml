@@ -27,8 +27,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update --component rustfmt
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update --component rustfmt
+          rustc +"$channel" --version --verbose
       - run: cargo fmt --check
 
   clippy:
@@ -36,12 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions: {contents: read} # checkout
-    env:
-      # rust-toolchain.toml pins "stable"; env var takes precedence so
-      # the 1.91 leg actually runs 1.91
-      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
     strategy:
       matrix:
+        # "stable" means the rust-toolchain.toml pin, not floating
+        # stable — the pin keeps required checks reproducible
         toolchain: [stable, "1.91"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,8 +48,15 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update --component clippy
-          rustc +"$RUSTUP_TOOLCHAIN" --version --verbose
+          channel="${{ matrix.toolchain }}"
+          if [ "$channel" = stable ]; then
+            channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          fi
+          rustup toolchain install "$channel" --profile minimal --no-self-update --component clippy
+          # override rust-toolchain.toml so every later step in this
+          # job uses the exact toolchain resolved above (MSRV leg)
+          echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo clippy --all-targets -- -D warnings
 
@@ -59,10 +65,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: {contents: read} # checkout
-    env:
-      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
     strategy:
       matrix:
+        # "stable" means the rust-toolchain.toml pin, not floating
+        # stable — the pin keeps required checks reproducible
         toolchain: [stable, "1.91"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -70,8 +76,15 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
-          rustc +"$RUSTUP_TOOLCHAIN" --version --verbose
+          channel="${{ matrix.toolchain }}"
+          if [ "$channel" = stable ]; then
+            channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          fi
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          # override rust-toolchain.toml so every later step in this
+          # job uses the exact toolchain resolved above (MSRV leg)
+          echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
@@ -90,8 +103,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - env:
           RUSTDOCFLAGS: -D warnings
@@ -108,8 +122,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # same checks as docs.yml, but on every PR — schema/docs drift
       # doesn't only come from docs/** paths. check-snippets runs here too:
@@ -136,8 +151,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo publish --dry-run --locked
 
@@ -166,8 +182,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update --component llvm-tools-preview
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update --component llvm-tools-preview
+          rustc +"$channel" --version --verbose
       - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: cargo-llvm-cov
@@ -221,8 +238,9 @@ jobs:
           fetch-depth: 0 # baseline is the newest stable tag
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:

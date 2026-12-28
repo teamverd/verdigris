@@ -36,8 +36,9 @@ jobs:
           fetch-depth: 0 # release.sh guardrails read the working tree
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - name: release.sh bump (commit only, no tag)
         env:
           VERSION: ${{ inputs.version }}

@@ -3,7 +3,9 @@ name: Weekly
 # Slow/advisory matrix checks that would be noise per-PR: the test
 # suite under the release profile (no debug_assertions, no overflow
 # checks — a different failure surface) and on the nightly toolchain
-# (catches rustc regressions before they reach stable users).
+# (catches rustc regressions before they reach stable users), plus the
+# beta-lint canary that warns about next-stable lint breakage ~6 weeks
+# before it would hit required PR checks.
 
 on:
   workflow_dispatch:
@@ -28,8 +30,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: release-mode
@@ -64,3 +67,37 @@ jobs:
         with:
           tool: cargo-nextest
       - run: cargo nextest run --all-targets
+
+  beta-lints:
+    name: lints (beta)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Deliberately NOT continue-on-error, unlike nightly: beta is the
+    # *next stable*. New clippy/rustdoc/rustfmt lints surface here ~6
+    # weeks before the stable release that would otherwise break
+    # required checks on unchanged code without warning. A red weekly
+    # run means "fix the lint or adjust before the Rust release train
+    # arrives" — the rust-toolchain.toml pin keeps required checks
+    # green in the meantime.
+    permissions: {contents: read} # checkout
+    env:
+      # rust-toolchain.toml pins the stable channel — override it or
+      # this job silently runs the pinned toolchain it means to preview
+      RUSTUP_TOOLCHAIN: beta
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install Rust toolchain
+        run: |
+          rustup toolchain install beta --profile minimal --no-self-update --component clippy --component rustfmt
+          rustc +beta --version --verbose
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: beta-lints
+      # the three gates that external toolchain drift can break
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --no-deps

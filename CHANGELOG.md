@@ -22,6 +22,13 @@ workflow publishes the matching section as the GitHub release notes.
 - **`gitleaks` scan timeout fixed** — secret scanning stays fast by
   covering main + PR history without the growing multi-GB `corpus`/
   `coverage` automation branches
+- **Rust toolchain pinned for reproducible CI** — required checks no
+  longer change underneath unchanged code on Rust release day;
+  `rust-bump.yml` automates upgrade PRs and a weekly beta canary
+  previews next-stable lints
+- **CI simplified for routine maintenance** — dependabot minor/patch
+  PRs auto-merge once green, and Docker/Trivy only runs on PRs whose
+  deps, packaging, or toolchain actually changed
 
 ## [1.9.1] - 2026-12-07
 

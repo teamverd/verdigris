@@ -1,0 +1,56 @@
+name: Dependabot auto-merge
+
+# Routine dependency maintenance should not cost maintainer time.
+# Minor/patch dependabot PRs get auto-merge enabled as soon as they
+# open; once required checks pass they enter the merge queue and land
+# on their own. Majors stay manual — the update-type check below is
+# fail-closed, so anything ambiguous (metadata errors, groups containing
+# a major) simply never gets auto-merge.
+#
+# Safety properties: only fires for actor dependabot[bot]; fork PRs get
+# read-only tokens on pull_request events regardless; fetch-metadata
+# verifies every commit is dependabot-authored before reporting types;
+# a red step here never blocks the PR itself (not a required check).
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  auto-merge:
+    name: enable auto-merge (minor/patch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # PR author, not triggering actor: reopen-by-maintainer still applies,
+    # and actor contexts are spoofable in ways the author field is not
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write      # enable auto-merge on the PR
+      pull-requests: write # enable auto-merge on the PR
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: metadata
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: enable auto-merge
+        # fail-closed whitelist: only exact minor/patch classifications
+        # qualify — empty/erroring metadata never auto-merges
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          || steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+        run: |
+          echo "update type: $UPDATE_TYPE — enabling auto-merge (merge queue handles the rest)"
+          # automation sugar, not a gate: a failure here (e.g. auto-merge
+          # not yet enabled in repo settings) must not red the PR
+          gh pr merge --auto --merge "$PR_URL" \
+            || echo "::warning::could not enable auto-merge — check 'Allow auto-merge' in repo settings"

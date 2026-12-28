@@ -19,8 +19,9 @@ jobs:
           persist-credentials: false
       - name: install Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustc +stable --version --verbose
+          channel=$(sed -n 's/^channel = "\([^"]*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          rustc +"$channel" --version --verbose
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: sudo apt-get update && sudo apt-get install -y wrk nginx
       - name: run matrix
