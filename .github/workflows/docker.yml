@@ -3,7 +3,7 @@ name: Docker
 on:
   push:
     branches: [main]
-    paths: ["src/**", "Cargo.toml", "Cargo.lock", "build.rs", "Dockerfile", "Dockerfile.release", ".dockerignore", "rust-toolchain.toml", ".github/workflows/docker.yml"]
+    paths: ["Cargo.toml", "Cargo.lock", "build.rs", "Dockerfile", "Dockerfile.release", ".dockerignore", "rust-toolchain.toml", ".github/workflows/docker.yml"]
   pull_request:
     # No paths filter: the "Sanity" ruleset requires this check on every
     # PR, and a path-filtered workflow that doesn't run would leave the
@@ -12,7 +12,7 @@ on:
     # push, always the authoritative result. KEEP the gate regex in sync
     # with the paths list above — adding to paths without updating the
     # regex would report the check green while never building that change.
-  merge_group: # required check must also run on queued merges (always builds)
+  merge_group: # required check must also run on queued merges (diff-aware gate below)
 
 permissions: {}
 
@@ -33,20 +33,33 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # the gate diffs against the PR base
-      # On PRs the check is required even when nothing Docker-relevant
-      # changed — emit run=false so the heavy steps skip and the check
-      # reports green in seconds. Mirrors the push trigger's paths list.
+      # The check is required even when nothing Docker-relevant changed —
+      # emit run=false so the heavy steps skip and the check reports green
+      # in seconds. Keep the regex in sync with the push trigger's paths.
       - name: gate on docker-relevant changes
         id: gate
         env:
           BASE: ${{ github.base_ref }}
+          MG_BASE: ${{ github.event.merge_group.base_sha }}
+          MG_HEAD: ${{ github.event.merge_group.head_sha }}
         run: |
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          git fetch -q origin "refs/heads/$BASE"
-          if git diff --name-only "origin/$BASE...HEAD" | grep -qE \
-              '^(src/|Cargo\.toml|Cargo\.lock|build\.rs|Dockerfile|Dockerfile\.release|\.dockerignore|rust-toolchain\.toml|\.github/workflows/docker\.yml)'; then
+          # src/ deliberately absent: musl-specific compile breakage in
+          # pure-Rust code is near-zero probability, release.yml builds the
+          # real image anyway, and cargo publish --dry-run already verifies
+          # compilation on every PR. What remains is exactly the set whose
+          # changes can break the build or scan: deps, packaging, toolchain.
+          filter='^(Cargo\.toml|Cargo\.lock|build\.rs|Dockerfile|Dockerfile\.release|\.dockerignore|rust-toolchain\.toml|\.github/workflows/docker\.yml)'
+          case "${{ github.event_name }}" in
+            pull_request)
+              git fetch -q origin "refs/heads/$BASE"
+              changed="$(git diff --name-only "origin/$BASE...HEAD")" ;;
+            merge_group)
+              # head is the queued merge, base the main tip it builds on —
+              # the two-dot diff is everything the batch introduces
+              changed="$(git diff --name-only "$MG_BASE" "$MG_HEAD")" ;;
+            *) changed="run-anyway" ;;
+          esac
+          if [ "$changed" = run-anyway ] || echo "$changed" | grep -qE "$filter"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"

@@ -1,3 +1,8 @@
 [toolchain]
-channel = "stable"
+# Pinned minor version — floating "stable" let new clippy/rustdoc/
+# rustfmt lints break required checks on unchanged code whenever a
+# Rust release shipped (e.g. merge-queue-only failures). The
+# rust-bump workflow opens upgrade PRs automatically; weekly.yml's
+# beta canary warns earlier. Every workflow reads this file.
+channel = "1.101"
 components = ["rustfmt", "clippy"]

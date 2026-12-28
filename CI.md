@@ -8,7 +8,11 @@ conventions:
   commit SHAs (tag in a trailing comment); Dependabot proposes bumps.
 - **Rust toolchains** — install through the runner image's preinstalled
   `rustup`, not a third-party setup action whose moving refs can break
-  workflow audits.
+  workflow audits. `rust-toolchain.toml` pins the stable minor version
+  and every workflow resolves the channel from that file, so a Rust
+  release day can't silently change what required checks run
+  (`rust-bump.yml` automates the upgrades; `weekly.yml`'s beta canary
+  previews the next release's lints).
 - **Least privilege** — every workflow sets `permissions: {}` at the
   top level; each job grants only what it needs, with a comment
   explaining why.
@@ -28,8 +32,8 @@ conventions:
 | Job | What it does | Gate |
 | --- | --- | --- |
 | `fmt` | `cargo fmt --check` | blocks |
-| `clippy` | `cargo clippy --all-targets -- -D warnings` on **stable + MSRV 1.91** | blocks |
-| `test` | `cargo nextest run --all-targets` + `cargo test --doc` on stable + MSRV | blocks |
+| `clippy` | `cargo clippy --all-targets -- -D warnings` on **pinned stable + MSRV 1.91** | blocks |
+| `test` | `cargo nextest run --all-targets` + `cargo test --doc` on pinned stable + MSRV | blocks |
 | `rustdoc` | `cargo doc` with warnings denied | blocks |
 | `generated` | Regenerates `docs/book/src/reference.md` and `llms-full.txt`; fails if they drift. Also runs `check-snippets.py` so a `src/config`-only PR can't break doc snippets while skipping `docs.yml` | blocks |
 | `package` | `cargo publish --dry-run --locked` | blocks |
@@ -55,7 +59,11 @@ conventions:
 
 Builds `Dockerfile` → scans the image with Trivy (SARIF to code
 scanning; fails on fixable HIGH/CRITICAL) and runs informational
-`trivy config` on both shipped Dockerfiles.
+`trivy config` on both shipped Dockerfiles. The heavy steps are gated
+on Docker-relevant changes (deps, packaging, toolchain — deliberately
+not `src/`: musl-specific compile breakage in pure-Rust code is
+near-zero probability, and `release.yml` builds the real image anyway);
+unaffected PRs and merge groups report green in seconds.
 
 ### `codeql.yml` — CodeQL
 
@@ -112,7 +120,8 @@ every-push). Manual `/devin review` comments from a human also work.
 | `cflite_cron.yml` | Sunday 05:31 UTC | Corpus pruning + minimization; coverage report to `coverage` branch |
 | `soak.yml` | Sunday 04:00 UTC | `cargo test --test fault -- --ignored` — long-running fault tests |
 | `mutants.yml` | Wednesday 05:20 UTC | `cargo-mutants --shuffle --test-tool=nextest`, 90-min in-job cap (timeboxes itself so results always post); **advisory** — run summary links every survivor to its mutated line and unions `missed.txt` across recent sweeps; archives `mutants.out/` |
-| `weekly.yml` | Tuesday 06:10 UTC | `cargo nextest run --release` on stable (gated) + full suite on nightly (advisory) |
+| `weekly.yml` | Tuesday 06:10 UTC | `cargo nextest run --release` (gated) + full suite on nightly (advisory) + `beta-lints` canary: fmt/clippy/rustdoc on the beta toolchain — not advisory, so a red weekly run is the ~6-week early warning that the next stable will need lint fixes |
+| `rust-bump.yml` | Thursday 05:50 UTC | Compares the `rust-toolchain.toml` pin with the latest stable; opens (at most one) one-line bump PR. CI validates the PR — lint failures there are the pin working as designed |
 | `links.yml` | Monday 06:45 UTC | `lychee` link check across docs (`lychee.toml`) |
 | `scorecard.yml` | Monday 06:30 UTC + pushes | OpenSSF Scorecard → SARIF + public badge API |
 | `codeql.yml` | Wednesday 04:15 UTC | Scheduled re-analysis (results persist between PRs) |
@@ -148,6 +157,10 @@ tag push fires `release.yml`.
   - Concurrency is per-tag (`release-<tag>`): same-tag reruns
     serialize, different tags run in parallel without queue-drops.
 - **Dependabot** — action/Cargo bumps (`.github/dependabot.yml`).
+  `dependabot-automerge.yml` enables auto-merge on minor/patch PRs as
+  they open (fail-closed: majors and ambiguous metadata never qualify),
+  so green routine bumps queue and merge without maintainer time;
+  requires "Allow auto-merge" in repo settings.
 
 ## Manual only
 
