@@ -19,6 +19,9 @@ workflow publishes the matching section as the GitHub release notes.
   workflow audits
 - **Rust 1.101 CI compatibility restored** — current stable Clippy
   passes, unblocking merge-queue validation
+- **`gitleaks` scan timeout fixed** — secret scanning stays fast by
+  covering main + PR history without the growing multi-GB `corpus`/
+  `coverage` automation branches
 
 ## [1.9.1] - 2026-12-07
 
