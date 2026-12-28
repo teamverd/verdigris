@@ -24,3 +24,5 @@ bench/.gen/
 bench/cache-*/
 bench/results.md
 bench/results.json
+
+.idea
