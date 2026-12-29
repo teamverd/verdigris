@@ -374,7 +374,9 @@ pub async fn serve(
             };
             let resolver = Arc::new(crate::tls::resolver::CertResolver::default());
             resolver.set_default(ck);
-            let mut sc = rustls::ServerConfig::builder()
+            let mut sc = rustls::ServerConfig::builder_with_provider(crate::tls::crypto_provider())
+                .with_safe_default_protocol_versions()
+                .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e))?
                 .with_no_client_auth()
                 .with_cert_resolver(resolver);
             sc.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];

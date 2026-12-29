@@ -1404,7 +1404,9 @@ fn build_tls_client(
     tls: &cfg::UpstreamTls,
     alpn: &[&'static str],
 ) -> Result<Arc<ClientConfig>, String> {
-    let builder = ClientConfig::builder();
+    let builder = ClientConfig::builder_with_provider(crate::tls::crypto_provider())
+        .with_safe_default_protocol_versions()
+        .map_err(|e| format!("crypto provider does not support TLS default versions: {e}"))?;
     let mut config = if tls.verify {
         let mut roots =
             rustls::RootCertStore::from_iter(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());

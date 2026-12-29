@@ -13,6 +13,13 @@ updates:
       minor-patch:
         update-types: ["minor", "patch"]
         exclude-patterns: ["metrics", "metrics-exporter-prometheus", "metrics-util"]
+    ignore:
+      # h3 is [patch]ed to the vendored 0.0.8 fork in vendor/h3 and
+      # h3-quinn must match the vendored h3 exactly — dependabot bumps
+      # can never merge until the fork is manually synced, so the PRs
+      # are pure noise (compile-breaking by construction)
+      - dependency-name: "h3"
+      - dependency-name: "h3-quinn"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -34,3 +41,10 @@ updates:
       minor-patch:
         update-types: ["minor", "patch"]
         exclude-patterns: ["metrics", "metrics-exporter-prometheus", "metrics-util"]
+    ignore:
+      # h3 is [patch]ed to the vendored 0.0.8 fork in vendor/h3 and
+      # h3-quinn must match the vendored h3 exactly — dependabot bumps
+      # can never merge until the fork is manually synced, so the PRs
+      # are pure noise (compile-breaking by construction)
+      - dependency-name: "h3"
+      - dependency-name: "h3-quinn"

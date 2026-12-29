@@ -246,7 +246,10 @@ fn zone_candidates(record_name: &str) -> Vec<String> {
 /// produce an `http://` base.
 fn https_client() -> Client<HttpsConnector<HttpConnector>, Full<Bytes>> {
     let conn = hyper_rustls::HttpsConnectorBuilder::new()
-        .with_webpki_roots()
+        // infallible in practice: aws-lc-rs implements every cipher suite
+        // behind rustls' safe default TLS versions
+        .with_provider_and_webpki_roots(crate::tls::crypto_provider())
+        .expect("aws-lc-rs supports the safe default TLS versions")
         .https_or_http()
         .enable_http1()
         .build();

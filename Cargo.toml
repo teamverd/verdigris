@@ -69,7 +69,7 @@ tokio-util = { version = "0.7", features = ["codec", "io", "net", "rt"] }
 memmap2 = "0.9"
 
 # TLS & ACME
-rustls = { version = "0.23", features = ["std", "logging", "tls12"] }
+rustls = { version = "0.23", features = ["std", "logging", "tls12", "aws-lc-rs"] }
 tokio-rustls = "0.26"
 hyper-rustls = { version = "0.27", default-features = false, features = [
     "http1",
