@@ -20,6 +20,13 @@ workflow publishes the matching section as the GitHub release notes.
 
 ### Build & CI
 
+- **rustls crypto provider made explicit** — TLS configuration requests
+  aws-lc-rs directly instead of relying on dependency-graph feature
+  unification; behavior-preserving, and unblocks routine dependency
+  updates that deprecated the implicit builder API
+- **Security-critical dependency updates stay manual** — dependabot
+  auto-merge no longer applies to TLS/certificate crates (`rustls`,
+  `quinn`, and related), even for minor/patch bumps
 - **CI supply-chain gates restored** — `serde` no longer resolves to
   yanked `1.0.229`, and workflows install Rust with the runner's
   `rustup` instead of a third-party action whose moving refs broke

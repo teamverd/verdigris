@@ -961,10 +961,14 @@ async fn tls_connect(
     sni: &str,
     alpns: &[&[u8]],
 ) -> tokio_rustls::client::TlsStream<tokio::net::TcpStream> {
-    let mut cc = rustls::ClientConfig::builder()
-        .dangerous()
-        .with_custom_certificate_verifier(Arc::new(AcceptAll::new()))
-        .with_no_client_auth();
+    let mut cc = rustls::ClientConfig::builder_with_provider(
+        rustls::crypto::aws_lc_rs::default_provider().into(),
+    )
+    .with_safe_default_protocol_versions()
+    .expect("aws-lc-rs supports the safe default TLS versions")
+    .dangerous()
+    .with_custom_certificate_verifier(Arc::new(AcceptAll::new()))
+    .with_no_client_auth();
     cc.alpn_protocols = alpns.iter().map(|a| a.to_vec()).collect();
     let conn = tokio_rustls::TlsConnector::from(Arc::new(cc));
     let tcp = tokio::net::TcpStream::connect(addr).await.unwrap();

@@ -91,9 +91,13 @@ async fn h3_connect(port: u16, cert_pem: &str) -> H3 {
     for der in rustls::pki_types::CertificateDer::pem_slice_iter(cert_pem.as_bytes()) {
         roots.add(der.expect("cert der")).expect("cert added");
     }
-    let mut cc = rustls::ClientConfig::builder()
-        .with_root_certificates(roots)
-        .with_no_client_auth();
+    let mut cc = rustls::ClientConfig::builder_with_provider(
+        rustls::crypto::aws_lc_rs::default_provider().into(),
+    )
+    .with_safe_default_protocol_versions()
+    .expect("aws-lc-rs supports the safe default TLS versions")
+    .with_root_certificates(roots)
+    .with_no_client_auth();
     cc.alpn_protocols = vec![b"h3".to_vec()];
     let crypto = quinn::crypto::rustls::QuicClientConfig::try_from(cc).expect("quic client config");
     let client_cfg = quinn::ClientConfig::new(Arc::new(crypto));
@@ -581,15 +585,19 @@ servers = ["http://127.0.0.1:{ws}"]
 
     // classic h1 WebSocket client on a raw socket
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
-    let mut tls_cfg = rustls::ClientConfig::builder()
-        .with_root_certificates({
-            let mut roots = rustls::RootCertStore::empty();
-            for der in rustls::pki_types::CertificateDer::pem_slice_iter(fcert.as_bytes()) {
-                roots.add(der.unwrap()).unwrap();
-            }
-            roots
-        })
-        .with_no_client_auth();
+    let mut tls_cfg = rustls::ClientConfig::builder_with_provider(
+        rustls::crypto::aws_lc_rs::default_provider().into(),
+    )
+    .with_safe_default_protocol_versions()
+    .expect("aws-lc-rs supports the safe default TLS versions")
+    .with_root_certificates({
+        let mut roots = rustls::RootCertStore::empty();
+        for der in rustls::pki_types::CertificateDer::pem_slice_iter(fcert.as_bytes()) {
+            roots.add(der.unwrap()).unwrap();
+        }
+        roots
+    })
+    .with_no_client_auth();
     tls_cfg.alpn_protocols = vec![b"http/1.1".to_vec()];
     let connector = tokio_rustls::TlsConnector::from(Arc::new(tls_cfg));
     let tcp = tokio::net::TcpStream::connect(format!("127.0.0.1:{fport}"))
@@ -681,9 +689,13 @@ async fn no_quic_when_http3_disabled() {
     for der in rustls::pki_types::CertificateDer::pem_slice_iter(cert.as_bytes()) {
         roots.add(der.unwrap()).unwrap();
     }
-    let mut cc = rustls::ClientConfig::builder()
-        .with_root_certificates(roots)
-        .with_no_client_auth();
+    let mut cc = rustls::ClientConfig::builder_with_provider(
+        rustls::crypto::aws_lc_rs::default_provider().into(),
+    )
+    .with_safe_default_protocol_versions()
+    .expect("aws-lc-rs supports the safe default TLS versions")
+    .with_root_certificates(roots)
+    .with_no_client_auth();
     cc.alpn_protocols = vec![b"h3".to_vec()];
     let crypto = quinn::crypto::rustls::QuicClientConfig::try_from(cc).unwrap();
     let mut transport = quinn::TransportConfig::default();

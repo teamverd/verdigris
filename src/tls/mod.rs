@@ -16,6 +16,15 @@ use crate::config::model as cfg;
 use crate::tls::manual::WatchEntry;
 use crate::tls::resolver::CertResolver;
 
+/// The process-wide crypto provider: aws-lc-rs, chosen explicitly in code
+/// rather than left to cargo feature unification — the deprecated
+/// `Config::builder()` behavior, where any transitive dependency could
+/// silently flip the TLS backend. Matches what the dependency graph
+/// already resolved to implicitly, so this is behavior-preserving.
+pub(crate) fn crypto_provider() -> Arc<rustls::crypto::CryptoProvider> {
+    Arc::new(rustls::crypto::aws_lc_rs::default_provider())
+}
+
 /// TLS state for one config generation: the acceptor handed to connection
 /// tasks plus the resolver the cert watcher updates in place.
 pub struct TlsRuntime {
@@ -99,7 +108,9 @@ impl TlsRuntime {
             resolver.set_default(k);
         }
 
-        let mut server_config = rustls::ServerConfig::builder()
+        let mut server_config = rustls::ServerConfig::builder_with_provider(crypto_provider())
+            .with_safe_default_protocol_versions()
+            .map_err(|e| format!("crypto provider does not support TLS default versions: {e}"))?
             .with_no_client_auth()
             .with_cert_resolver(resolver.clone());
         // `acme-tls/1` so TLS-ALPN-01 challenge handshakes negotiate ALPN
@@ -124,7 +135,9 @@ impl TlsRuntime {
             .iter()
             .any(|l| l.http3_enabled(config.server.http3))
         {
-            let mut qcfg = rustls::ServerConfig::builder()
+            let mut qcfg = rustls::ServerConfig::builder_with_provider(crypto_provider())
+                .with_safe_default_protocol_versions()
+                .map_err(|e| format!("crypto provider does not support TLS default versions: {e}"))?
                 .with_no_client_auth()
                 .with_cert_resolver(resolver.clone());
             qcfg.alpn_protocols = vec![b"h3".to_vec()];

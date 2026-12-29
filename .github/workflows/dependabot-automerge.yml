@@ -38,12 +38,33 @@ jobs:
         id: metadata
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: flag security-critical dependencies
+        id: sensitive
+        env:
+          DEPS: ${{ steps.metadata.outputs.dependency-names }}
+        run: |
+          # TLS/certificate handling stays human-reviewed even at
+          # minor/patch — deprecations silently become build breaks under
+          # -D warnings, and crypto behavior changes deserve eyes. One
+          # sensitive member vetoes the whole PR, group bumps included.
+          sensitive="rustls tokio-rustls hyper-rustls rustls-webpki rustls-pemfile rustls-pki-types webpki-roots quinn instant-acme rcgen"
+          normalized=$(echo "$DEPS" | tr -d ' ')
+          for dep in $sensitive; do
+            case ",$normalized," in
+              *",$dep,"*)
+                echo "hit=true" >> "$GITHUB_OUTPUT"
+                echo "sensitive dependency in PR: $dep — auto-merge stays off"
+                break
+                ;;
+            esac
+          done
       - name: enable auto-merge
         # fail-closed whitelist: only exact minor/patch classifications
         # qualify — empty/erroring metadata never auto-merges
         if: >-
-          steps.metadata.outputs.update-type == 'version-update:semver-minor'
-          || steps.metadata.outputs.update-type == 'version-update:semver-patch'
+          (steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          || steps.metadata.outputs.update-type == 'version-update:semver-patch')
+          && steps.sensitive.outputs.hit != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
