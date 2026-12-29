@@ -199,7 +199,7 @@ jobs:
           path: lcov.info
       # advisory — a codecov outage must never gate a PR; upload is
       # authenticated via the CODECOV_TOKEN repo secret
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
