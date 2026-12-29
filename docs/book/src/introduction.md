@@ -2,7 +2,7 @@
 
 ![Verdigris logo](icon.svg)
 
-**Documentation for verd 1.9.1.**
+**Documentation for verd 1.10.0.**
 
 Verdigris is a self-hosting web server and reverse proxy in a single static
 binary: nginx-class performance with Caddy-like zero-configuration TLS and

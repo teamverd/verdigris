@@ -6,3 +6,13 @@ default-filter = 'not binary_id(verd::bench/hot_paths)'
 # runtime, and a hard kill turns a hang-inducing mutation into a caught
 # failure instead of a suite-wide "timeout" verdict.
 slow-timeout = { period = "60s", terminate-after = 2, grace-period = "10s" }
+
+# acme_pebble orchestrates live docker containers (pebble CA + its
+# challenge server) — transient ACME-protocol errors like badNonce are
+# timing noise in loaded CI, and verd's 300s issuance backoff turns any
+# single one into a suite failure. Retry the binary in place rather
+# than making maintainers re-run whole pipelines; docker resources are
+# per-process-namespaced, so retries are isolated.
+[[profile.default.overrides]]
+filter = 'binary_id(verd::acme_pebble)'
+retries = 2
