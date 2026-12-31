@@ -1,0 +1,3 @@
+
+upstream.f='w'
+upstream.u."dns"="6s"
